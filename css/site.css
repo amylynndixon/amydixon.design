@@ -373,5 +373,6 @@
   @media (prefers-reduced-motion: reduce) { .sound-toggle .w2 { animation: none !important; } }
 
   /* Footer credit: the Ecco nod (a link out only; the track itself is not hosted or embedded). */
+  .foot-credit { display: block; margin-top: 6px; }
   .foot-credit a { color: var(--link); }
   .foot-credit a:hover { color: var(--link-hover); }
