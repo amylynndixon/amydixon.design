@@ -197,7 +197,6 @@
   <!-- ARTWORK -->
   <section id="artwork" aria-labelledby="art-h">
     <h2 id="art-h">Artwork</h2>
-    <p class="meta" style="margin:-20px 0 32px">Illustration, logos &amp; animation. Medical illustration roots, from Johns Hopkins to Fast Company.</p>
     <div class="gallery">
       <figure><img src="assets/JeanGreyFacialMusclesFinal_InPrint.jpg" alt="Grey's Anatomy facial muscles illustration in print" loading="lazy" width="2880" height="3840"><figcaption>"Grey's Anatomy," featured in <a href="https://www.fastcompany.com/3031042/a-group-of-artists-turned-this-terrible-x-men-coloring-book-into-a-masterpiece" target="_blank" rel="noopener">Fast Company ↗</a>.</figcaption></figure>
       <figure class="swap" tabindex="0" aria-label="The Cytosol: hover or focus to switch from night to day"><img src="assets/theCytosolAtNight_signature.jpg" alt="The Cytosol at Night illustration" loading="lazy" width="880" height="678"><img class="swap-alt" src="assets/theCytosol.jpg" alt="The Cytosol illustration, daytime version" loading="lazy" width="2200" height="1696"></figure>
@@ -226,6 +225,7 @@
         <div class="biz-card">
           <img class="biz-art" src="assets/GreysAnatomy_outline.png" alt="" aria-hidden="true" width="281" height="560">
           <img class="biz-photo" src="assets/Amy_GreysAnatomyFace_card.jpg" alt="" aria-hidden="true" width="281" height="560" loading="lazy">
+          <button type="button" class="biz-star" aria-label="Show a photo of Amy"></button>
           <div>
             <p class="biz-name">Amy Dixon</p>
             <p class="biz-role">Product/Experience Designer</p>
@@ -327,6 +327,13 @@
   };
   swell(document.querySelector('.hero h1 em'), 170);
   swell(document.querySelector('.biz-name'), 110);
+})();
+/* Business card easter egg: clicking the asterisk flashes Amy's photo for a moment. */
+(() => {
+  const card = document.querySelector('.biz-card'), star = card && card.querySelector('.biz-star');
+  if (!star) return;
+  let t = 0;
+  star.addEventListener('click', () => { card.classList.add('show-photo'); clearTimeout(t); t = setTimeout(() => card.classList.remove('show-photo'), 1500); });
 })();
 </script>
 <script>

@@ -59,7 +59,7 @@
     <!-- ─── Just launched: Global Map 3.0 ───────────────────────────────── -->
     <section class="cs-section">
       <p class="live-label"><span class="live-dot" aria-hidden="true"></span>Live on digitalrealty.com</p>
-      <h2>Just Launched – Global Map 3.0 (December 2026)</h2>
+      <h2 data-toc="Just launched">Just Launched – Global Map 3.0 (December 2026)</h2>
       <p>In early December of 2026, we launched an update of this update with the help of Claude Code. The updated map version 3.0 sets the stage for even faster exploration and navigation across global data center markets.</p>
     </section>
     <figure class="cs-figure cs-wide">
@@ -71,7 +71,7 @@
     </section>
 
     <section class="cs-section">
-      <h2>Overview</h2>
+      <h2 data-toc="Overview">Overview</h2>
       <p>Digital Realty's website serves over a million unique visitors annually, many of whom are prospective customers evaluating where to colocate critical infrastructure.</p>
       <p>The global and metro map experience is one of the highest-traffic paths on the site. Before our redesign, there was no clear path from region to metro to facility, nor was there a visual distinction between facilities within the same building. The site elements were limited in their interactivity, and the path felt dead.</p>
       <p>There was a longstanding problem no one was taking on which was overlapping facilities living inside the same building, the same data in the backend, shown as overlapped nonsense on the map. No one wanted to touch it. I chose this initiative independent of any product demands upstream and executed the end-to-end improvement using novel interaction patterns and linked components in a way that amplified meaning across them.</p>
@@ -91,7 +91,7 @@
 
     <!-- ─── Problem ─────────────────────────────────────────────────────── -->
     <section class="cs-section">
-      <h2>Problem: The Broken Funnel</h2>
+      <h2 data-toc="The problem">Problem: The Broken Funnel</h2>
       <p>Digital Realty operates 300+ data center facilities across 55+ metros on six continents. The website's map experience is where many prospective customers first explore the data center portfolio — identifying a region, narrowing to a metro, and ultimately finding the right facility for their needs. The journey should feel intuitive.</p>
       <p>When I joined the team, there was an existing map which had been built without a cohesive information architecture to guide the user forward. If someone navigated further into the map they would reach a dead end at a small dot that didn't connect to any metro or facility page. Each metro group was labelled only by numbers, and it wasn't possible to navigate straight from the global map into the existing metro pages. In the mobile version, the data center facilities shown were clustered, overlapping, and unable to be clearly identified.</p>
     </section>
@@ -102,7 +102,7 @@
 
     <!-- ─── Discovery ───────────────────────────────────────────────────── -->
     <section class="cs-section">
-      <h2>Discovery: Understanding where users got lost</h2>
+      <h2 data-toc="Discovery">Discovery: Understanding where users got lost</h2>
       <p>I researched Hotjar session recordings to observe how users were interacting with the maps in real time. What I saw confirmed and expanded on the problems I'd identified through my own experience in navigating them: Many users were zooming in and out in frustration, navigating back and forth quickly between the Global map and previous pages, eventually abandoning the Global map without moving ahead to metro or facility pages.</p>
       <p>During a recorded Northern Virginia session on desktop, a user landed on the Metro map and there encountered several facilities overlapping. To distinguish between facilities and note their exact locations, the user needed to repeatedly zoom in and out. They then hovered over the facility list, but navigated away from it quickly — likely because the list had no interaction whatsoever. Nothing happened on hover. The list and the map were two separate, unlinked elements on the same page.</p>
       <p>Northern Virginia is one of Digital Realty's densest metros with 15+ facilities in close proximity. If the experience broke down there, it was breaking down everywhere that had facility density.</p>
@@ -121,7 +121,7 @@
     <!-- ─── Phase 1 ─────────────────────────────────────────────────────── -->
     <section class="cs-section">
       <p class="cs-phase">Phase 1</p>
-      <h2>Defining Success: Global Map Redesign</h2>
+      <h2 data-toc="Phase 1: Global map">Defining Success: Global Map Redesign</h2>
       <p>Before moving into design, I articulated what the redesigned experience needed to achieve: Product outcomes tied to business goals.</p>
       <p>The map experience should mirror the actual decision-making journey of a data center buyer: region → metro → facility. Every interaction should provide immediate visual feedback that confirms where the user is and where they can go next. On mobile, the experience should work within the constraints of a small screen without trapping people. I determined that the list and the map should function as a single linked system, not two adjacent but unrelated components.</p>
       <p><strong>The target metric:</strong> Conversion rates. Were users who engaged with the map actually reaching facility pages and taking meaningful action, like filling out a contact form or downloading a spec sheet? If the redesign was successful, I expected to see conversion rates climb even if raw traffic didn't.</p>
@@ -152,7 +152,7 @@
     <!-- ─── Phase 2 ─────────────────────────────────────────────────────── -->
     <section class="cs-section">
       <p class="cs-phase">Phase II</p>
-      <h2>Metro Map Redesign</h2>
+      <h2 data-toc="Phase II: Metro map">Metro Map Redesign</h2>
       <p>With the Global map funneling users into metro pages effectively, the Metro map became the next set of problems to solve. The Metro map is where deeper evaluation actually happens — users compare facilities, check specs, and decide which locations to explore further. This was where many facilities in dense metro areas were overlapping and hard to distinguish.</p>
       <p><strong>Designed solution for overlapping facility data (below):</strong> A cluster of facilities, listed number, that expands on hover to reveal each facility within that building/site. This was our saving grace and it laid the foundation to make the whole Metro Map solution work.</p>
     </section>
@@ -204,7 +204,7 @@
 
     <!-- ─── The connected path ──────────────────────────────────────────── -->
     <section class="cs-section">
-      <h2>One connected path</h2>
+      <h2 data-toc="One connected path">One connected path</h2>
       <p>The most important outcome of this two-phase redesign isn't any single feature but the connected path that now exists from the very top of the funnel to the very bottom.</p>
       <div class="cs-flow">
         <div class="cs-flow-row">
@@ -234,7 +234,7 @@
 
     <!-- ─── Results ─────────────────────────────────────────────────────── -->
     <section class="cs-section" id="results">
-      <h2>Results</h2>
+      <h2 data-toc="Results">Results</h2>
       <p>I used the Global Map and Northern Virginia location — remember it's one of Digital Realty's densest metros — to analyze the difference year over year (2023 vs. 2024) for the same time period (September 30 –October 31) in how users engaged with the experiences before and after the global and metro map updates were complete and live on the site.</p>
     </section>
     <figure class="cs-figure cs-wide">
@@ -285,7 +285,7 @@
 
     <!-- ─── Industry validations ────────────────────────────────────────── -->
     <section class="cs-section">
-      <h2>Industry Validations</h2>
+      <h2 data-toc="Industry validations">Industry Validations</h2>
       <p>One of the strongest signals that a product decision is right is when the industry follows.</p>
       <p>Within a year of the redesigned global map launching, a major competitor in the data center space adopted a strikingly similar map experience — including the global-to-regional navigation pattern, region labels matching Digital Realty's structure (Americas, EMEA, Asia-Pacific), metro-level drill-down with interactive markers, and popup cards prompting users to explore specific locations. The structural and interaction parallels extend well beyond coincidence.</p>
     </section>
@@ -305,7 +305,7 @@
     <section class="cs-section">
       <p class="cs-fleuron" aria-hidden="true">- ❦ -</p>
 
-      <h2>My Role</h2>
+      <h2 data-toc="My role">My Role</h2>
       <p>I led the UX design and technical artist functions across both phases of this project. That included user research and behavioral analysis through HotJar session recordings and Google Analytics, defining pain point and refinement hypotheses, writing the complete interaction specifications and acceptance criteria that served as the source of truth for development, creating 1-1, simulation-level Figma prototypes for desktop and mobile, leading a design agency and development team, and guiding the work through to flawless execution across all of Digital Realty's sites. The spec I wrote was viewed nearly 200 times by the team, the feature shipped to spec, the metrics proved the approach, and competitors followed.</p>
 
       <a class="back" href="../../#case-studies">← All work</a>
@@ -318,6 +318,7 @@
   <div class="wrap">© 2026 Amy Dixon</div>
 </footer>
 <script src="../../js/field.js"></script>
+<script src="../../js/cs-toc.js"></script>
 <script>
 (() => { const h = document.querySelector("header.top"), f = () => h.classList.toggle("scrolled", scrollY > 8); f(); addEventListener("scroll", f, { passive: true }); })();
 /* Video: show the poster until clicked, then swap in YouTube's privacy-enhanced player. */
@@ -327,31 +328,37 @@ document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').ad
   f.title = 'The Global and Metro Map redesign on the live site'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
   v.replaceChildren(f);
 }));
-/* Variable-font swell on the title's emphasis (same treatment as the landing page tagline). */
+/* Variable-font swell on the title's emphasis and the hero metrics (same treatment as the landing page tagline). */
 (() => {
-  const em = document.querySelector('.cs-cover h1 em');
-  if (!em || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  em.setAttribute('aria-label', em.textContent.replace(/\s+/g, ' ').trim());
-  const chars = [];
-  for (const node of [...em.childNodes]) {
-    if (node.nodeType !== 3) continue;
-    const frag = document.createDocumentFragment();
-    node.textContent.split(/(\s+)/).forEach(part => {
-      if (!part) return;
-      if (/^\s+$/.test(part)) { frag.append(part); return; }
-      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
-      for (const c of part) { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; w.append(sp); chars.push(sp); }
-      frag.append(w);
-    });
-    node.replaceWith(frag);
-  }
-  const REACH = 170; let raf = 0, mx = 0, my = 0, on = false;
-  const set = (sp, k) => { sp.style.fontVariationSettings = `"wght" ${420 + 480 * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`; sp.style.setProperty('--k', k.toFixed(3)); };
-  const update = () => { raf = 0; for (const sp of chars) { if (!on) { sp.style.fontVariationSettings = ''; sp.style.removeProperty('--k'); continue; }
-    const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, (r.top + r.height / 2 - my) * 1.6); set(sp, Math.pow(Math.max(0, 1 - d / REACH), 1.5)); } };
-  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = em.getBoundingClientRect(); mx = e.clientX; my = e.clientY;
-    const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
-    if (near || on) { on = near; if (!raf) raf = requestAnimationFrame(update); } }, { passive: true });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const REACH = 170;
+  const targets = [...document.querySelectorAll('.cs-cover h1 em, .cs-cover .metric b')].map(el => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const chars = [];
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType !== 3) continue;
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        for (const c of part) { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; w.append(sp); chars.push(sp); }
+        frag.append(w);
+      });
+      node.replaceWith(frag);
+    }
+    return { el, chars, on: false, base: el.matches('.metric b') ? 620 : 420 };
+  });
+  if (!targets.length) return;
+  let raf = 0, mx = 0, my = 0;
+  const set = (sp, k, base) => { sp.style.fontVariationSettings = `"wght" ${base + (900 - base) * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`; sp.style.setProperty('--k', k.toFixed(3)); };
+  const update = () => { raf = 0; for (const t of targets) for (const sp of t.chars) { if (!t.on) { sp.style.fontVariationSettings = ''; sp.style.removeProperty('--k'); continue; }
+    const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, (r.top + r.height / 2 - my) * 1.6); set(sp, Math.pow(Math.max(0, 1 - d / REACH), 1.5), t.base); } };
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; let dirty = false;
+    for (const t of targets) { const b = t.el.getBoundingClientRect();
+      const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
+      if (near || t.on) { t.on = near; dirty = true; } }
+    if (dirty && !raf) raf = requestAnimationFrame(update); }, { passive: true });
 })();
 /* Hero video: hold on the poster frame for visitors who prefer reduced motion. */
 (() => { const v = document.querySelector('video.cs-cover-img'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();

@@ -349,10 +349,13 @@
      her face is about the drawn face's size, eye on the drawn eye, filling the drawing's full area
      (left-aligned with it, hard edge, no vignette; the top is extended in the photo's own colours). */
   .biz-photo { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; opacity: 0; pointer-events: none; transition: opacity .45s; }
-  .biz-card:hover .biz-photo, .biz-card:focus-within .biz-photo { opacity: 1; }
-  .biz-card:hover .biz-art, .biz-card:focus-within .biz-art { opacity: 0; }   /* a clean swap: the drawing goes, the photo comes */
+  /* The photo is a hidden extra: it shows only for a moment after a click on the card's asterisk
+     (Amy, 2026-12-09), not on hover. */
+  .biz-card:hover .biz-art { opacity: .55; }   /* hover: the line art darkens */
+  .biz-card.show-photo .biz-photo { opacity: 1; }
+  .biz-card.show-photo .biz-art, .biz-card.show-photo:hover .biz-art { opacity: 0; }   /* a clean swap: the drawing goes, the photo comes */
   .biz-card:hover { transform: rotate(-1.5deg) translateY(-6px); box-shadow: 0 30px 60px rgba(0, 0, 0, .65), 0 3px 8px rgba(0, 0, 0, .4); }
-  .biz-card::after { z-index: 1; content: ""; position: absolute; top: 22px; right: 24px; width: 16px; height: 16px; background: var(--accent);
+  .biz-star { z-index: 2; border: 0; padding: 0; margin: 0; position: absolute; top: 22px; right: 24px; width: 16px; height: 16px; background: var(--accent);
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask-size: contain; -webkit-mask-size: contain; }
   /* The card's name uses the tagline's variable-font swell (same Fraunces, vermilion, pink/yellow as it swells). */
   .biz-name { font-family: "Fraunces", Georgia, serif; font-size: 38px; line-height: 1; margin: 0; color: var(--em);
@@ -575,3 +578,37 @@
   .cs-launch figcaption { font-size: 13px; }
   .cs-section p.cs-bridge { font-style: italic; color: var(--muted); margin: 0; }
   .cs-section:has(> .cs-bridge) { margin-top: 32px; }
+
+  /* Hero metrics share the title's variable-font swell (Fraunces), but stay white: no spectrum tint. */
+  .cs-cover .metric b { font-family: "Fraunces", Georgia, serif; color: var(--ink); font-variation-settings: "wght" 620, "SOFT" 0, "WONK" 0, "opsz" 144; }
+  .cs-cover .metric b .ch { font-variation-settings: inherit; transition: font-variation-settings .35s cubic-bezier(.2,.8,.2,1); }
+  .cs-cover .metric b .w, .cs-cover .metric b .ch { font-size: inherit; color: inherit; }
+  .cs-cover .metric b .w { white-space: nowrap; }
+
+  /* Case-study contents rail (js/cs-toc.js): floats down the right side; folds to a rail of stars. */
+  .cs-section h2[id] { scroll-margin-top: calc(var(--air) + 96px); }
+  .cs-toc { position: fixed; right: 20px; top: 0; z-index: 8; max-height: calc(100vh - var(--air) - 100px); overflow: auto; width: 240px;
+    background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 10px 12px; font-size: 13.5px;
+    transition: width .3s cubic-bezier(.2,.8,.2,1), padding .3s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+  .cs-toc-bar { display: flex; align-items: center; gap: 2px; margin: 0 0 6px; white-space: nowrap; }
+  .cs-toc-title { flex: 1; padding-left: 4px; font-family: var(--display); font-weight: 400; font-size: 17px; line-height: 1; color: var(--ink); }
+  .cs-toc-btn { border: 0; background: none; color: var(--muted); width: 24px; height: 24px; border-radius: 5px; display: inline-grid; place-items: center; padding: 0; }
+  .cs-toc-btn:hover { color: var(--ink); background: rgba(255,255,255,.07); }
+  .cs-toc-btn:focus-visible, .cs-toc a:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+  .cs-toc ol { list-style: none; margin: 0; padding: 0; }
+  .cs-toc a { margin: 0; display: flex; align-items: center; gap: 10px; padding: 5px 4px; border-radius: 5px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .cs-toc a i { flex: none; width: 14px; font-style: normal; font-size: 14px; line-height: 1; text-align: center; opacity: .6; transition: opacity .25s, transform .25s; }
+  .cs-toc a span { overflow: hidden; text-overflow: ellipsis; transition: opacity .2s; }
+  .cs-toc a:hover { color: var(--ink); }
+  .cs-toc a[aria-current] { color: var(--link); }
+  .cs-toc a[aria-current] i { opacity: 1; transform: scale(1.25); }
+  /* Folded: only the ticks show, as a slim rail. */
+  .cs-toc.is-folded:not(.is-peek) { width: 38px; padding: 10px 6px; border-color: transparent; }
+  .cs-toc.is-folded:not(.is-peek) .cs-toc-bar { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+  .cs-toc.is-folded:not(.is-peek) a { padding: 6px 4px; justify-content: center; }
+  .cs-toc.is-folded:not(.is-peek) a span { display: none; }
+  .cs-toc.is-folded:not(.is-peek) a i { font-size: 15px; }
+  .cs-toc .cs-toc-fold svg { transition: transform .3s; }
+  @media (max-width: 1080px) { .cs-toc { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .cs-toc, .cs-toc * { transition: none !important; } }
