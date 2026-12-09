@@ -400,21 +400,23 @@ function init() {
       goal = _goal.set(cx + d.ef[0] * rx, ay + d.ef[1] * ry, d.ef[2]);
       const dist = s.position.distanceTo(goal);
       if (dist < .3) d.retargetAt = 0;
-      rush = THREE.MathUtils.clamp((dist - .5) / 2, 0, 1);
+      rush = THREE.MathUtils.clamp((dist - .5) / 4, 0, .35);   // a gentle swim, not a dash
       d.home = false;
-      // Fell a long way behind (fast scroll): slip in from just past the edge it's lagging at.
-      if (s.position.y > camera.top + 1.2) s.position.set(goal.x, camera.top + .8, 0);
-      else if (s.position.y < camera.bottom - 1.2) s.position.set(goal.x, camera.bottom - .8, 0);
+      // Fast scroll: they don't rush. A fish left more than a screen behind is brought to a spot
+      // a little way off screen, then swims in at its own easy pace (Amy: "they take their time").
+      const lag = H / PX + 1.5;
+      if (s.position.y > camera.top + lag) s.position.set(goal.x, camera.top + 1.6, 0);
+      else if (s.position.y < camera.bottom - lag) s.position.set(goal.x, camera.bottom - 1.6, 0);
       d.far = dist;
     } else if (food) goal = food.position;
     else {
       if (!d.home) {   // coming back to the hero from the margins: hurry, and enter from below the swim area
-        if (s.position.y < camera.bottom - 1.2) s.position.set(d.target ? d.target.x : box.x1, camera.bottom - .8, 0);
+        if (s.position.y < camera.bottom - (H / PX + 1.5)) s.position.set(d.target ? d.target.x : box.x1, camera.bottom - 1.6, 0);
         if (s.position.y <= box.top && s.position.y >= reachFloor() && s.position.x >= box.x0 - .3 && s.position.x <= box.x1 + .3) d.home = true;
       }
       if (!d.target || s.position.distanceTo(d.target) < .4 || t > d.retargetAt) { pickTarget(s); d.retargetAt = t + 8 + Math.random() * 8; }
       goal = d.target;
-      if (!d.home) { d.far = s.position.distanceTo(goal); rush = THREE.MathUtils.clamp((d.far - .5) / 2, 0, 1); }
+      if (!d.home) { d.far = s.position.distanceTo(goal); rush = THREE.MathUtils.clamp((d.far - .5) / 4, 0, .35); }
     }
     const urge = food ? 1 : rush;
     d.hunger += (urge - d.hunger) * Math.min(1, dt * (urge ? 3 : .8));   // eases in/out of a dash
@@ -438,7 +440,9 @@ function init() {
       if (h < 1e-3) d.dir.x = 1; else { d.dir.x *= k / h; d.dir.z *= k / h; }
       d.dir.y = Math.sign(d.dir.y) * tilt; d.dir.normalize();
     }
-    const catchUp = !d.air && (guide === swimmers.indexOf(s) || following || (!d.home && !food)) ? Math.min(8, Math.max(0, (d.far || 0) - 1) * 1.3) : 0;
+    const isGuide = guide === swimmers.indexOf(s);
+    const catchUp = d.air ? 0 : isGuide ? Math.min(8, Math.max(0, (d.far || 0) - 1) * 1.3)      // hover guide still comes when called
+      : (following || (!d.home && !food)) ? Math.min(.9, Math.max(0, (d.far || 0) - 1) * .35) : 0;   // otherwise: a leisurely ~1.2 units/s at most
     d.cur += (d.speed * (1 + d.hunger * 2.6) + catchUp - d.cur) * Math.min(1, dt * 2);
     s.position.addScaledVector(d.dir, d.cur * dt);
     s.position.y += Math.sin(t * .4 + d.yPhase) * .04 * dt;
