@@ -559,3 +559,7 @@
   .cs-cover::after { background: color-mix(in srgb, var(--paper) 80%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
   /* Amy: hero metric cards outlined in the lavender link color. */
   .cs-cover .metric { border-color: var(--link); }
+  /* Accent rule for case studies (Amy): vermilion only for asterisks, the title's variable-font phrase,
+     the pain-point label and "dead end". Every other highlight is lavender. */
+  .cs-phase, .cs-result-v b, .cs-split b { color: var(--link); }
+  .cs-video-play:hover .cs-video-icon, .cs-video-play:focus-visible .cs-video-icon { background: var(--link); color: #0a0a0c; }
