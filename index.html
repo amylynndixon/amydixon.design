@@ -216,6 +216,7 @@
         <!-- Business card (2026-12-09). The old list version is kept below, commented out.
         <div class="links"> … (Email, LinkedIn, GitHub, Behance, Motion reel, Résumé rows) </div> -->
         <div class="biz-card">
+          <img class="biz-art" src="assets/GreysAnatomy_outline.png" alt="" aria-hidden="true" width="281" height="560">
           <div>
             <p class="biz-name">Amy Dixon</p>
             <p class="biz-role">Product/Experience Designer</p>
@@ -501,10 +502,12 @@
 })();
 </script>
 <script>
-/* Variable-font hover on the tagline's emphasis: each letter's weight/softness tracks cursor distance. */
+/* Variable-font hover on the tagline's emphasis (and the name on the business card): each
+   letter's weight/softness tracks cursor distance. */
 (() => {
-  const em = document.querySelector('.hero h1 em');
-  if (!em || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const swell = (em, REACH) => {
+  if (!em) return;
   em.setAttribute('aria-label', em.textContent.replace(/\s+/g, ' ').trim());
   const chars = [];
   // Split text nodes into per-letter spans; keep elements (the desktop <br>) in place.
@@ -520,7 +523,7 @@
     });
     node.replaceWith(frag);
   }
-  const REACH = 170, REST = 'wght 300'; let raf = 0, mx = 0, my = 0, on = false;
+  let raf = 0, mx = 0, my = 0, on = false;
   const set = (s, k) => {
     s.style.fontVariationSettings = `"wght" ${300 + 600 * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`;
     s.style.setProperty('--k', k.toFixed(3));   // drives the pink/yellow spectrum in the CSS
@@ -540,6 +543,9 @@
     const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
     if (near || on) { on = near; if (!raf) raf = requestAnimationFrame(update); }
   }, { passive: true });
+  };
+  swell(document.querySelector('.hero h1 em'), 170);
+  swell(document.querySelector('.biz-name'), 110);
 })();
 </script>
 <script>
