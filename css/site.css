@@ -345,8 +345,9 @@
   .biz-card { overflow: hidden; }
   .biz-card > div { position: relative; z-index: 1; }
   .biz-art { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; opacity: .26; pointer-events: none; transition: opacity .45s; }
-  /* On hover, Amy's photo making the same expression fades in over the outline: unwarped, evenly
-     scaled so her face is about the drawn face's size, eye on the drawn eye, soft top and left edges. */
+  /* On hover, Amy's photo making the same expression replaces the drawing: unwarped, evenly scaled so
+     her face is about the drawn face's size, eye on the drawn eye, filling the drawing's full area
+     (left-aligned with it, hard edge, no vignette; the top is extended in the photo's own colours). */
   .biz-photo { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: none; opacity: 0; pointer-events: none; transition: opacity .45s; }
   .biz-card:hover .biz-photo, .biz-card:focus-within .biz-photo { opacity: 1; }
   .biz-card:hover .biz-art, .biz-card:focus-within .biz-art { opacity: 0; }   /* a clean swap: the drawing goes, the photo comes */
