@@ -547,3 +547,10 @@
   .cs-hero > .cs-intro { margin-top: 36px; }
   /* The text box lets the moving map breathe through, ever so slightly (like the landing page). */
   .cs-cover-inner::before { background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  /* Amy: metrics in white on case-study pages; a shorter hero (less box padding, less image band). */
+  .cs .metric b { color: var(--ink); }
+  .cs-cover { padding: 28px 0 32px; }
+  .cs-cover-inner { padding: 30px 28px 30px; }
+  .cs-cover .cs-glance { margin-top: 22px; }
+  .cs-cover .cs-eyebrow { margin-bottom: 10px; }
+  .cs-cover .cs-site { margin-top: 10px; }
