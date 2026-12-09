@@ -557,3 +557,5 @@
   /* Amy: one overlay across the whole image area instead of a box, a touch lighter (80%). */
   .cs-cover-inner::before { content: none; }
   .cs-cover::after { background: color-mix(in srgb, var(--paper) 80%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  /* Amy: hero metric cards outlined in the lavender link color. */
+  .cs-cover .metric { border-color: var(--link); }
