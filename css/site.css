@@ -554,3 +554,6 @@
   .cs-cover .cs-glance { margin-top: 22px; }
   .cs-cover .cs-eyebrow { margin-bottom: 10px; }
   .cs-cover .cs-site { margin-top: 10px; }
+  /* Amy: one overlay across the whole image area instead of a box, a touch lighter (80%). */
+  .cs-cover-inner::before { content: none; }
+  .cs-cover::after { background: color-mix(in srgb, var(--paper) 80%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
