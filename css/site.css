@@ -458,13 +458,49 @@
 
   /* Reading layout (Amy, 2026-12-09): one narrower text column, centered on the page but
      left-aligned inside. Visuals step out wider (still centered); full-bleed images span the page. */
-  .cs .cs-hero > *, .cs .cs-section { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .cs .cs-section { max-width: 720px; margin-left: auto; margin-right: auto; }
   .cs h1 { max-width: 720px; text-wrap: balance; }
-  .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .cs .cs-hero > .cs-glance { max-width: 960px; }
   .cs-section p, .cs-side p, .cs-list li { font-size: 18px; }
   .cs-figure.cs-wide, .cs-side, .cs-compare { max-width: 1000px; margin-left: auto; margin-right: auto; }
   .cs .cs-section-wide { max-width: 1000px; }
   .cs-section-wide > p, .cs-section-wide > h3 { margin-left: auto; margin-right: auto; }
   .cs-figure.cs-wide figcaption { max-width: 720px; margin-left: auto; margin-right: auto; }
   .cs-bleed figcaption.wrap { max-width: 720px; padding: 0; }
+
+  /* Case-study hero: the project's image as a cover, darkened toward the bottom-left, with the
+     title and headline results overlaid. Intro and documentation links sit just below. */
+  .cs-cover { position: relative; margin: 16px 28px 0; border-radius: 16px; overflow: hidden; min-height: min(78vh, 720px);
+    display: flex; align-items: flex-end; background: #0b0b10 var(--cover) center / cover no-repeat; }
+  .cs-cover::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,.94) 0%, rgba(0,0,0,.7) 42%, rgba(0,0,0,.2) 100%), linear-gradient(to right, rgba(0,0,0,.6), transparent 75%); }
+  .cs-cover > .article-top { position: absolute; top: 22px; left: 28px; padding: 0; z-index: 1; }
+  .cs-cover-inner { position: relative; width: 100%; max-width: 1000px; margin: 0 auto; padding: 96px 28px 36px; box-sizing: border-box; }
+  .cs-cover .cs-eyebrow { color: #d6d6e2; margin-top: 0; }
+  .cs-cover h1 { color: #fff; text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+  .cs-cover .cs-glance { margin-top: 32px; }
+  .cs-cover .metric { background: rgba(10, 10, 14, .55); border-color: rgba(255,255,255,.14); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .cs-hero > .cs-intro { max-width: 1000px; margin: 48px auto 0; padding: 0 28px; box-sizing: border-box;
+    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  @media (max-width: 860px) {
+    .cs-cover { margin: 12px 12px 0; min-height: 70vh; }
+    .cs-cover > .article-top { left: 20px; }
+    .cs-cover-inner { padding: 88px 20px 24px; }
+    .cs-hero > .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  }
+
+  /* Hero, take 2 (Amy: "both"): the landing page's look — black, big Gloock title with a vermilion
+     variable-font phrase — with the project image filling the right side and fading into the black. */
+  .cs-cover { margin: 0; border-radius: 0; background: var(--paper); min-height: min(76vh, 680px); align-items: center; }
+  .cs-cover::before { content: none; }
+  .cs-cover-img { position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: 30% 50%; opacity: .9;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 45%), linear-gradient(to top, transparent 0%, #000 22%);
+    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 45%), linear-gradient(to top, transparent 0%, #000 22%); mask-composite: intersect; }
+  .cs-cover-inner { padding: 72px 28px 40px; }
+  .cs-cover h1 { max-width: 15ch; text-shadow: 0 2px 30px rgba(0,0,0,.85); }
+  .cs-cover .cs-glance { max-width: 760px; }
+  .cs-cover > .article-top { left: max(28px, calc((100% - 1000px) / 2 + 28px)); }
+  @media (max-width: 860px) {
+    .cs-cover { margin: 0; min-height: 0; }
+    .cs-cover-img { width: 100%; height: 55%; opacity: .55;
+      -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 60%); mask-image: linear-gradient(to top, transparent 0%, #000 60%); }
+  }

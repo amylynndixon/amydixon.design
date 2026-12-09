@@ -30,24 +30,27 @@
 <article class="cs-article" aria-labelledby="cs-title">
 
   <!-- ─── Opening ─────────────────────────────────────────────────────────── -->
-  <header class="cs-hero wrap">
-    <div class="article-top"><a class="back" href="../../#case-studies">← All work</a></div>
-    <p class="cs-eyebrow"><a href="https://www.digitalrealty.com/data-centers" target="_blank" rel="noopener">Digital Realty</a> case study</p>
-    <h1 id="cs-title">Setting the Benchmark for Data Center Map&nbsp;UX</h1>
-    <p class="cs-site"><a href="https://www.digitalrealty.com/" target="_blank" rel="noopener">www.digitalrealty.com ↗</a></p>
-
+  <header class="cs-hero">
+    <div class="cs-cover">
+      <img class="cs-cover-img" src="../../assets/DLR_GlobalMap_Update_poster.jpg" alt="" aria-hidden="true" width="1920" height="902">
+      <div class="article-top"><a class="back" href="../../#case-studies">← All work</a></div>
+      <div class="cs-cover-inner">
+        <p class="cs-eyebrow"><a href="https://www.digitalrealty.com/data-centers" target="_blank" rel="noopener">Digital Realty</a> case study</p>
+        <h1 id="cs-title">Setting the Benchmark for Data Center <em>Map&nbsp;UX</em></h1>
+        <p class="cs-site"><a href="https://www.digitalrealty.com/" target="_blank" rel="noopener">www.digitalrealty.com ↗</a></p>
+        <div class="cs-glance" aria-label="Results at a glance">
+          <div class="metric"><b>↑ 333%</b><span>Form conversion on the Global Map</span></div>
+          <div class="metric"><b>↑ 204%</b><span>PDF conversion for Northern Virginia</span></div>
+          <div class="metric"><b>↑ 456%</b><span>PDF conversion on the IAD12 facility page</span></div>
+        </div>
+      </div>
+    </div>
     <div class="cs-intro">
       <p class="cs-lede">This project focused on design craft and scalable documentation. I expanded the component library, created a coherent IA structure, and wrote async handoff specs that enabled the development team to build the updated map to spec in one round in 2024, and content authors to scale the updated website post-launch in 2023 without design bottlenecks. Below are direct links to the foundational documentation I built and maintain:</p>
       <ul class="cs-docs">
         <li><a href="../../assets/dlr/Metro-Map_-Cluster-Linked-List-interaction.pdf" target="_blank" rel="noopener"><span class="cs-doc-name">Metro Map Documentation (PDF) ↗</span><span class="cs-doc-what">IA, IxD rules, AC, and dev specs</span></a></li>
         <li><a href="https://www.figma.com/proto/nOHUNIE9tlH7vnVraGQZda/Content-Author-Guidelines?node-id=224-403&amp;page-id=224%3A401&amp;starting-point-node-id=224%3A403&amp;scaling=scale-down-width&amp;content-scaling=fixed&amp;t=5nJTSimgqfAJus7J-1" target="_blank" rel="noopener"><span class="cs-doc-name">Content Author Guidelines (Figma) ↗</span><span class="cs-doc-what">Website component anatomy, design specs, copy rules, tone of voice, and usage patterns</span></a></li>
       </ul>
-    </div>
-
-    <div class="cs-glance" aria-label="Results at a glance">
-      <div class="metric"><b>↑ 333%</b><span>Form conversion on the Global Map</span></div>
-      <div class="metric"><b>↑ 204%</b><span>PDF conversion for Northern Virginia</span></div>
-      <div class="metric"><b>↑ 456%</b><span>PDF conversion on the IAD12 facility page</span></div>
     </div>
   </header>
 
@@ -304,6 +307,32 @@ document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').ad
   f.title = 'The Global and Metro Map redesign on the live site'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
   v.replaceChildren(f);
 }));
+/* Variable-font swell on the title's emphasis (same treatment as the landing page tagline). */
+(() => {
+  const em = document.querySelector('.cs-cover h1 em');
+  if (!em || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  em.setAttribute('aria-label', em.textContent.replace(/\s+/g, ' ').trim());
+  const chars = [];
+  for (const node of [...em.childNodes]) {
+    if (node.nodeType !== 3) continue;
+    const frag = document.createDocumentFragment();
+    node.textContent.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.append(part); return; }
+      const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+      for (const c of part) { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; w.append(sp); chars.push(sp); }
+      frag.append(w);
+    });
+    node.replaceWith(frag);
+  }
+  const REACH = 170; let raf = 0, mx = 0, my = 0, on = false;
+  const set = (sp, k) => { sp.style.fontVariationSettings = `"wght" ${420 + 480 * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`; sp.style.setProperty('--k', k.toFixed(3)); };
+  const update = () => { raf = 0; for (const sp of chars) { if (!on) { sp.style.fontVariationSettings = ''; sp.style.removeProperty('--k'); continue; }
+    const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, (r.top + r.height / 2 - my) * 1.6); set(sp, Math.pow(Math.max(0, 1 - d / REACH), 1.5)); } };
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = em.getBoundingClientRect(); mx = e.clientX; my = e.clientY;
+    const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
+    if (near || on) { on = near; if (!raf) raf = requestAnimationFrame(update); } }, { passive: true });
+})();
 /* Pixel hand cursor: show the pressed frame while the mouse button is down. */
 (() => { const r = document.documentElement;
   addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') r.classList.add('hand-down'); });
