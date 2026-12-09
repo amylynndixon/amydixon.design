@@ -563,3 +563,5 @@
      the pain-point label and "dead end". Every other highlight is lavender. */
   .cs-phase, .cs-result-v b, .cs-split b { color: var(--link); }
   .cs-video-play:hover .cs-video-icon, .cs-video-play:focus-visible .cs-video-icon { background: var(--link); color: #0a0a0c; }
+  /* Side-by-side comparisons: every image the same height, so the captions line up. */
+  .cs-compare .cs-figure img { aspect-ratio: 2 / 1; object-fit: cover; object-position: top center; }
