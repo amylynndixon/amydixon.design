@@ -32,7 +32,7 @@
   <!-- ─── Opening ─────────────────────────────────────────────────────────── -->
   <header class="cs-hero">
     <div class="cs-cover">
-      <img class="cs-cover-img" src="../../assets/DLR_GlobalMap_Update_poster.jpg" alt="" aria-hidden="true" width="1920" height="902">
+      <video class="cs-cover-img" src="../../assets/DLR_GlobalMap_Update.mp4" poster="../../assets/DLR_GlobalMap_Update_poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" width="1920" height="902"></video>
       <div class="cs-cover-inner">
         <div class="article-top"><a class="back" href="../../#case-studies">← All work</a></div>
         <p class="cs-eyebrow"><a href="https://www.digitalrealty.com/data-centers" target="_blank" rel="noopener">Digital Realty</a> case study</p>
@@ -334,6 +334,8 @@ document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').ad
     const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
     if (near || on) { on = near; if (!raf) raf = requestAnimationFrame(update); } }, { passive: true });
 })();
+/* Hero video: hold on the poster frame for visitors who prefer reduced motion. */
+(() => { const v = document.querySelector('video.cs-cover-img'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
 /* Pixel hand cursor: show the pressed frame while the mouse button is down. */
 (() => { const r = document.documentElement;
   addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') r.classList.add('hand-down'); });
