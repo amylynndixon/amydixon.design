@@ -525,7 +525,7 @@
   }
   let raf = 0, mx = 0, my = 0, on = false;
   const set = (s, k) => {
-    s.style.fontVariationSettings = `"wght" ${300 + 600 * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`;
+    s.style.fontVariationSettings = `"wght" ${420 + 480 * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`;
     s.style.setProperty('--k', k.toFixed(3));   // drives the pink/yellow spectrum in the CSS
   };
   function update() {

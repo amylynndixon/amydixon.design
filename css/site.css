@@ -126,9 +126,9 @@
   @media (max-width: 860px) { .br-lg { display: none; } .br-sm { display: inline; } h1 { max-width: none; }
     h1.em-one-line .br-em { display: none; } }
   /* "discover the world." — variable-font treatment. Letters near the cursor swell in weight,
-     soften and go "wonky"; resting state is a light, high-contrast italic. */
+     soften and go "wonky"; resting state is a regular weight (420, raised from a light 300 at Amy's request), high-contrast. */
   h1 em { color: var(--em); padding-right: .08em; font-family: "Fraunces", Georgia, serif; font-style: normal; font-size: 1.24em; line-height: .95;
-    font-variation-settings: "wght" 300, "SOFT" 0, "WONK" 0, "opsz" 144; }
+    font-variation-settings: "wght" 420, "SOFT" 0, "WONK" 0, "opsz" 144; }
   /* As a letter swells (--k: 0 → 1), the vermilion opens up into the spectrum: pink at the top of
      the letter, a touch of yellow at the bottom, vermilion through the middle. At rest it's solid. */
   @property --k { syntax: '<number>'; inherits: false; initial-value: 0; }
@@ -351,7 +351,7 @@
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask-size: contain; -webkit-mask-size: contain; }
   /* The card's name uses the tagline's variable-font swell (same Fraunces, vermilion, pink/yellow as it swells). */
   .biz-name { font-family: "Fraunces", Georgia, serif; font-size: 38px; line-height: 1; margin: 0; color: var(--em);
-    font-variation-settings: "wght" 300, "SOFT" 0, "WONK" 0, "opsz" 144; }
+    font-variation-settings: "wght" 420, "SOFT" 0, "WONK" 0, "opsz" 144; }
   .biz-role { font-size: 14px; margin: 8px 0 0; color: #55555c; }
   .biz-card a { color: #16161a; text-decoration: underline; text-decoration-color: rgba(22, 22, 26, .25); text-underline-offset: 3px; }
   .biz-card a:hover { color: var(--accent); text-decoration-color: currentColor; }
