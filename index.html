@@ -24,6 +24,15 @@
       <a href="#artwork">Artwork</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
+      <!-- Optional music: muted by default. Set data-src to a track (kept in the music folder under assets) to switch it on;
+           with no track the button stays hidden. -->
+      <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Play music" data-src="" hidden>
+        <svg viewBox="0 0 12 12" width="18" height="18" shape-rendering="crispEdges" aria-hidden="true" fill="currentColor">
+          <rect x="1" y="4" width="2" height="4"/><rect x="3" y="3" width="1" height="6"/><rect x="4" y="2" width="1" height="8"/><rect x="5" y="1" width="1" height="10"/>
+          <g class="snd-off"><rect x="7" y="4" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="10" y="7" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/></g>
+          <g class="snd-on"><rect class="w1" x="7" y="4" width="1" height="4"/><g class="w2"><rect x="9" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="6"/><rect x="9" y="9" width="1" height="1"/></g></g>
+        </svg>
+      </button>
     </nav>
   </div>
 </header>
@@ -239,7 +248,7 @@
 </main>
 
 <footer>
-  <div class="wrap">© 2026 Amy Dixon</div>
+  <div class="wrap">© 2026 Amy Dixon<span class="foot-credit"> · The tank is a nod to <i>Ecco: The Tides of Time</i>. Soundtrack inspiration: <a href="https://archive.org/details/eccothetidesoftime/13.+Big+Water.flac" target="_blank" rel="noopener">“Big Water” ↗</a></span></div>
   <!-- Amy's kelp: the floor of the tank -->
   <img class="footer-kelp" src="assets/Website_Footer_kelp.webp" alt="" width="2600" height="780" loading="lazy">
 </footer>
@@ -628,6 +637,35 @@
   document.addEventListener('visibilitychange', go);
   reduced.addEventListener('change', () => { resize(); go(); });
   resize(); go();
+})();
+</script>
+<script>
+/* Optional music: a looping track that only plays once the visitor unmutes it in the nav.
+   Fades in and out; pauses while the tab is hidden; starts muted on every visit. */
+(() => {
+  const btn = document.querySelector('.sound-toggle'); if (!btn) return;
+  const src = btn.dataset.src; if (!src) return;           // no track chosen yet: stay hidden
+  btn.hidden = false;
+  let audio = null, on = false, fadeRaf = 0;
+  const fade = (to, done) => {
+    cancelAnimationFrame(fadeRaf);
+    const from = audio.volume, t0 = performance.now(), dur = to > from ? 1800 : 700;
+    const step = now => { const k = Math.min(1, (now - t0) / dur); audio.volume = from + (to - from) * k;
+      if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done(); };
+    fadeRaf = requestAnimationFrame(step);
+  };
+  btn.addEventListener('click', () => {
+    on = !on;
+    btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Mute music' : 'Play music');
+    if (on) {
+      if (!audio) { audio = new Audio(src); audio.loop = true; audio.preload = 'auto'; }
+      audio.volume = 0; audio.play().then(() => fade(.45)).catch(() => { on = false; btn.setAttribute('aria-pressed', false); });
+    } else if (audio) fade(0, () => audio.pause());
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!audio || !on) return;
+    if (document.hidden) audio.pause(); else { audio.play().catch(() => {}); }
+  });
 })();
 </script>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>

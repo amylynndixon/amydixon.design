@@ -359,3 +359,19 @@
   .biz-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; padding: 0; font-size: 13.5px; }
   @media (max-width: 560px) { .biz-card { transform: rotate(-2.5deg); padding: 22px; } .biz-name { font-size: 32px; } }
   @media (prefers-reduced-motion: reduce) { .biz-card { transition: none; } }
+
+  /* Music toggle in the nav: a pixel speaker, muted (x) by default; sound waves pulse in steps when on. */
+  .sound-toggle { margin-left: 22px; padding: 4px; border: 0; background: none; color: var(--ink); display: inline-flex; vertical-align: middle; border-radius: 4px; }
+  .sound-toggle[hidden] { display: none; }
+  .sound-toggle:hover { color: var(--link); }
+  .sound-toggle:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .sound-toggle .snd-on { display: none; }
+  .sound-toggle[aria-pressed="true"] .snd-on { display: inline; }
+  .sound-toggle[aria-pressed="true"] .snd-off { display: none; }
+  .sound-toggle[aria-pressed="true"] .w2 { animation: snd-pulse 1.2s steps(2, jump-none) infinite; }
+  @keyframes snd-pulse { 0% { opacity: 1; } 100% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { .sound-toggle .w2 { animation: none !important; } }
+
+  /* Footer credit: the Ecco nod (a link out only; the track itself is not hosted or embedded). */
+  .foot-credit a { color: var(--link); }
+  .foot-credit a:hover { color: var(--link-hover); }
