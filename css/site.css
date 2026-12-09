@@ -454,4 +454,17 @@
     .cs-glance { grid-template-columns: minmax(0, 1fr); }
     .cs-split { flex-direction: column; }
   }
-  .cs-section p.pull { font-size: 30px; line-height: 1.25; margin: 40px 0; }
+  .cs-section p.pull { font-size: 30px; line-height: 1.25; margin: 40px auto; }
+
+  /* Reading layout (Amy, 2026-12-09): one narrower text column, centered on the page but
+     left-aligned inside. Visuals step out wider (still centered); full-bleed images span the page. */
+  .cs .cs-hero > *, .cs .cs-section { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .cs h1 { max-width: 720px; text-wrap: balance; }
+  .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cs .cs-hero > .cs-glance { max-width: 960px; }
+  .cs-section p, .cs-side p, .cs-list li { font-size: 18px; }
+  .cs-figure.cs-wide, .cs-side, .cs-compare { max-width: 1000px; margin-left: auto; margin-right: auto; }
+  .cs .cs-section-wide { max-width: 1000px; }
+  .cs-section-wide > p, .cs-section-wide > h3 { margin-left: auto; margin-right: auto; }
+  .cs-figure.cs-wide figcaption { max-width: 720px; margin-left: auto; margin-right: auto; }
+  .cs-bleed figcaption.wrap { max-width: 720px; padding: 0; }
