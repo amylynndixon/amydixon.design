@@ -534,3 +534,11 @@
     .cs-cover-inner::before { right: 0; left: 0; background: var(--paper); }
     .cs-cover-inner { margin: 0 16px; padding: 28px 20px 32px; }
   }
+
+  /* Cinematic grade on the hero image (Amy): a deep, slightly cool dark overlay, a soft vignette,
+     and a touch less saturation, so the bright map reads as a backdrop and the black box sits in it. */
+  .cs-cover-img { filter: saturate(.8) contrast(1.08) brightness(.9); }
+  .cs-cover::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 95% at 60% 45%, transparent 35%, rgba(0, 0, 0, .55) 100%),
+      linear-gradient(rgba(6, 8, 20, .58), rgba(6, 8, 20, .58)); }
