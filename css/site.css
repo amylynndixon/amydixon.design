@@ -545,3 +545,5 @@
   /* Tighter hero (Amy): less image band above and below the text box, and a shorter gap to the intro. */
   .cs-cover { padding: 44px 0 52px; }
   .cs-hero > .cs-intro { margin-top: 36px; }
+  /* The text box lets the moving map breathe through, ever so slightly (like the landing page). */
+  .cs-cover-inner::before { background: color-mix(in srgb, var(--paper) 86%, transparent); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
