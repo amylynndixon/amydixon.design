@@ -1,0 +1,334 @@
+  /* Iridescent palette (2026-12-08): oil-slick / holographic — deep ink-navy base,
+     electric indigo + violet, magenta, cyan, butter yellow, pearl highlights. One dark theme. */
+  :root {
+    color-scheme: dark;
+    --paper: #000000;        /* fully black (Amy, 2026-12-08) */
+    --card: #0e0e11;
+    --ink: #f2f2f5;          /* near-white */
+    --muted: #a3a3ad;
+    --line: #26262c;
+    --accent: #ff5a36;       /* Amy's accent: vermilion (2026-12-08) */
+    --accent-soft: #1e1c48;
+    --link: #c9bfff;         /* all links at rest: the lavender of the section pills (Amy, 2026-12-08) */
+    --link-hover: #3d6bff;   /* royal blue on hover: classic link blue, brightened to stay legible on black */
+    --em: var(--accent);     /* "discover the world."; echoes the charcoal guppy's tail, rare in AI palettes */
+    --em-pink: #ff4fa3;      /* spectrum the accent opens into as the letters swell */
+    --em-yellow: #ffcf3d;
+    --iris: linear-gradient(100deg, #3f5cff 0%, #8b3dff 28%, #ff5ccf 52%, #ffd36b 74%, #6fe0ff 100%);
+    /* Text gets a restrained slice of the spectrum; the full rainbow stays in the background effect. */
+    --iris-text: linear-gradient(100deg, #8f8bff 0%, #b98cff 55%, #f09bdc 100%);
+    --max: 1120px;
+    --display: "Gloock", Georgia, serif;   /* hero headline (Amy's pick 2026-12-08), contrasts the light Fraunces italic */
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 400 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  /* Full-bleed hero layers extend past the viewport on purpose; clip them so phones can't scroll sideways
+     (clip, not hidden, so the sticky header keeps working). */
+  html, body { overflow-x: clip; }
+  img, video { max-width: 100%; height: auto; display: block; border-radius: 0; }   /* images: crisp square corners; outlined containers stay rounded */
+  /* Text links: cyan at rest, royal blue on hover. Name lockup and image cards opt out below. */
+  a { color: var(--link); text-decoration-color: currentColor; text-underline-offset: 3px; transition: color .15s; }
+  a:hover { color: var(--link-hover); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--paper); padding: 8px 14px; z-index: 10; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* Draft markers — things Amy needs to write or confirm. Delete .todo styling before launch. */
+  .todo { background: #4a3d00; color: #fff3b0; padding: 0 4px; border-radius: 3px; }
+
+  /* Iridescent accents */
+  .iris-text { background: var(--iris-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  ::selection { background: #8b3dff; color: #fff; }
+
+  /* Header */
+  /* The air above the tank (homepage): a white strip, sticky at the very top, whose wavy
+     bottom edge is the water's surface. The nav sits just below it, underwater. */
+  :root { --air: 0px; }
+  :root.has-air { --air: 40px; scroll-padding-top: var(--air); }
+  @media (max-width: 760px) { :root.has-air { --air: 28px; } }
+  /* The strip is fixed over a constant in-flow space (body padding), so hiding it never shifts the
+     page. When no guppy is on screen below the nav, html.air-off slides the air up and the nav
+     rises into its place, swallowing the wave; it comes back down when a fish swims into view. */
+  :root.has-air body { padding-top: var(--air); }
+  .air { position: fixed; top: 0; left: 0; right: 0; height: var(--air); z-index: 6; transition: transform .7s cubic-bezier(.5, 0, .2, 1); }
+  /* Fish leaping out of the water are drawn on this canvas, over the air strip. */
+  .fish-air { position: fixed; top: 0; left: 0; width: 100vw; height: var(--air); z-index: 7; pointer-events: none; }
+  :root:not(.has-air) .fish-air { display: none; }
+  :root.air-off .air { transform: translateY(calc(-1 * var(--air) - 18px)); }
+  .air .surface { position: absolute; left: 0; top: 0; display: block; width: 100%; height: calc(var(--air) + 16px); pointer-events: none; }
+  header.top { position: sticky; top: var(--air); z-index: 5; background: transparent; transition: top .7s cubic-bezier(.5, 0, .2, 1), background-color .3s, backdrop-filter .3s; }
+  :root.air-off header.top { top: 0; }
+  @media (prefers-reduced-motion: reduce) { .air, header.top { transition: none; } }
+  /* Transparent over the hero; frosted once the page scrolls. */
+  header.top.scrolled { background: color-mix(in srgb, var(--paper) 74%, transparent); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  /* A copy of the particle field drawn over the nav's scrolled backing (see the page-field script). */
+  .nav-field { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  header.top .wrap { position: relative; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .mark { display: flex; align-items: baseline; gap: 12px; text-decoration: none; color: var(--ink); }
+  .mark:hover { color: var(--link); }
+  .mark-name { font-family: var(--display); font-size: 28px; letter-spacing: -.01em; line-height: 1; }
+  .mark-role { font-size: 19px; color: var(--ink); letter-spacing: 0; }
+  .mark:hover .mark-role { color: var(--link); }
+  .mark-role::before { content: "—"; margin-right: 10px; }
+  @media (max-width: 900px) { .mark { flex-direction: column; gap: 2px; } .mark-role { font-size: 15px; } .mark-role::before { display: none; } }
+  nav a { margin-left: 26px; font-size: 15px; text-decoration: none; color: var(--ink); }
+  nav a:hover { color: var(--link); }   /* top nav: white, lavender on hover (matches the name) */
+
+  /* Hero */
+
+  /* Hero field — original effect: a grid of "cells" that swell, part and tint around the cursor,
+     with a soft glow trailing behind. Static grid for reduced motion; slow ambient drift on touch. */
+  .hero { position: relative; isolation: isolate; }
+  /* Particle field: fixed behind the whole page (below all content), so the effect runs top to bottom. */
+  .page-field { position: fixed; z-index: -1; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  .hero { padding: 96px 0 64px; }
+  /* Layers: particle field (fixed, page-wide, behind everything) < in .hero: text backing (z -3) < guppies (-1) < text. The fish swim
+     on top of their own wakes. */
+  /* Fixed to the viewport, at the body level above page content (z 3, under the nav) so the fish can
+     swim over the case-study cards. They can leave the hero and
+     follow the reader down the page's side margins; guppies/hero-guppies.js scrolls its camera. */
+  .hero-fish { position: fixed; z-index: 3; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; }
+  .hero.can-feed { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='4' fill='%23e8a860'/%3E%3Ccircle cx='10' cy='10' r='7' fill='none' stroke='%23eef0ff' stroke-opacity='.5'/%3E%3C/svg%3E") 10 10, pointer; }
+  /* Pond layout: under ~1080px there is no room beside the text, so the guppies
+     move into their own band below the intro instead of squeezing beside it. */
+  .hero-pond { display: none; }
+  @media (max-width: 1080px) {
+    .hero-pond { display: block; height: max(280px, 44vh); margin-top: 20px; }
+  }
+  /* Solid, feathered backing behind the hero text so the field never competes with it. */
+  .hero-copy { position: relative; width: fit-content; max-width: 100%; }  /* no stacking context: its ::before joins the hero layers */
+  /* Straight variant: a full-height dark band from the left edge, fading out along a vertical line past the text. */
+  .hero-copy::before { content: ""; position: absolute; z-index: -3; pointer-events: none;
+    top: -320px; bottom: -64px; left: -50vw; right: -40px;   /* stop at the hero's bottom edge so it never covers the next section */
+    background: linear-gradient(to right, var(--paper) calc(100% - 220px), color-mix(in srgb, var(--paper) 65%, transparent) calc(100% - 110px), transparent); }
+  @media (max-width: 1080px) {
+    /* pond layout: the dark backing becomes a band above the pond, fading out downward */
+    .hero-copy::before { left: -50vw; right: -50vw; top: -320px; bottom: -40px;
+      background: linear-gradient(to bottom, var(--paper) calc(100% - 90px), transparent); }
+  }
+  /* Arced variant (previous): oval backing whose curved edge echoed "the world."
+  .hero-copy::before { content: ""; position: absolute; z-index: -1; inset: -40px -40px; pointer-events: none;
+    background: radial-gradient(closest-side, var(--paper) 62%, color-mix(in srgb, var(--paper) 70%, transparent) 80%, transparent);
+    transform: scale(1.35, 1.6); } */
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; font-weight: 500; }
+  h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 6.1vw, 76px); line-height: 1.06; margin: 0; letter-spacing: -.5px; }
+  /* Explicit break keeps line 1 fixed; no max-width, so "experience" has room to swell on hover without wrapping. */
+  /* Small screens: "experience" and "the world." each get their own line, so the hover swell
+     never pushes a word onto another line; no width cap on the headline. */
+  .br-sm { display: none; }
+  @media (max-width: 860px) { .br-lg { display: none; } .br-sm { display: inline; } h1 { max-width: none; }
+    h1.em-one-line .br-em { display: none; } }
+  /* "discover the world." — variable-font treatment. Letters near the cursor swell in weight,
+     soften and go "wonky"; resting state is a light, high-contrast italic. */
+  h1 em { color: var(--em); padding-right: .08em; font-family: "Fraunces", Georgia, serif; font-style: normal; font-size: 1.24em; line-height: .95;
+    font-variation-settings: "wght" 300, "SOFT" 0, "WONK" 0, "opsz" 144; }
+  /* As a letter swells (--k: 0 → 1), the vermilion opens up into the spectrum: pink at the top of
+     the letter, a touch of yellow at the bottom, vermilion through the middle. At rest it's solid. */
+  @property --k { syntax: '<number>'; inherits: false; initial-value: 0; }
+  h1 em .ch { font-variation-settings: inherit;
+    transition: font-variation-settings .35s cubic-bezier(.2,.8,.2,1), --k .35s cubic-bezier(.2,.8,.2,1);
+    background-image: linear-gradient(170deg,
+      color-mix(in oklab, var(--em), var(--em-pink) calc(var(--k) * 90%)) 8%,
+      var(--em) 52%,
+      color-mix(in oklab, var(--em), var(--em-yellow) calc(var(--k) * 65%)) 96%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 em .w { white-space: nowrap; }
+  .lede { font-size: 19px; color: var(--ink); max-width: 60ch; margin: 28px 0 0; }
+
+  /* Proof strip */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 56px 0 0; }
+  .proof div { padding: 26px 22px 24px 0; }
+  .proof div + div { padding-left: 22px; border-left: 1px solid var(--line); }
+  .proof b { display: block; font-family: var(--display); font-weight: 400; font-size: 44px; line-height: 1; color: var(--accent); }
+  .proof span { font-size: 14px; color: var(--muted); }
+
+  /* Section headings */
+  section { padding: 88px 0 0; }
+  /* Titles share the hero headline's typeface (Gloock); sizes step down from the h1. */
+  h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.1; letter-spacing: -.01em; margin: 0 0 32px; }
+  h3 { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.15; letter-spacing: -.005em; margin: 0 0 8px; }
+  h4 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 8px; font-weight: 600; }
+
+  /* Work index */
+  .feature { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; text-decoration: none; padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, background-color .25s; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 28px; }
+  .card { text-decoration: none; display: block; }
+  .card img { aspect-ratio: 1731/720; object-fit: cover; transition: transform .3s; }
+  .card:hover img { transform: translateY(-3px); }
+  .card, .card:hover, .feature { color: inherit; }
+  .card h3 { font-size: 22px; margin-top: 16px; }
+  .meta { font-size: 14px; color: var(--muted); margin: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: #c9bfff; box-shadow: inset 0 0 0 1px #3a3580; margin-bottom: 12px; }  /* pill text #c9bfff = --link */
+
+  /* Case studies */
+  .case { border-top: 1px solid var(--line); padding-top: 72px; margin-top: 72px; }
+  .case-head { display: grid; grid-template-columns: 1fr 300px; gap: 48px; }
+  .facts { font-size: 14px; border-left: 1px solid var(--line); padding-left: 24px; align-self: start; }
+  .facts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-top: 14px; }
+  .facts dt:first-child { margin-top: 0; }
+  .facts dd { margin: 2px 0 0; }
+  .case p { max-width: 68ch; }
+  .pull { font-family: "Fraunces", Georgia, serif; font-weight: 500; font-variation-settings: "opsz" 72, "SOFT" 30; font-size: 32px; line-height: 1.25; margin: 48px 0 40px; max-width: 33ch;
+    padding-left: 1.1em; text-indent: -1.1em; }  /* hanging indent: asterisk .72em + gap .38em; wrapped lines align with the text */
+  /* Inline asterisk (Amy's call): a custom six-spoke mark in vermilion leading the quote's first line,
+     left-aligned with the page. Drawn as an SVG mask so it looks identical on every device; turns slowly. */
+  .pull::before { content: ""; display: inline-block; width: .72em; height: .72em; margin-right: .38em; vertical-align: -.02em;
+    background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cg fill='black'%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(0)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(60)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(120)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(180)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(240)'/%3E%3Crect x='-7.5' y='-48' width='15' height='48' rx='7.5' transform='rotate(300)'/%3E%3Ccircle r='12'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    animation: asterisk-turn 14s linear infinite; }
+  @keyframes asterisk-turn { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .pull::before { animation: none; } }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0; }
+  .metric { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+  .metric b { font-family: var(--display); font-weight: 400; font-size: 38px; display: block; line-height: 1.1; margin-bottom: 6px; color: var(--accent); }
+  .metric span { font-size: 14px; color: var(--muted); }
+  figure { margin: 32px 0; }
+  figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 760px; }
+  .live { font-size: 15px; font-weight: 500; margin: 8px 0 24px; }
+  .back { font-size: 14px; text-decoration: none; display: inline-block; margin-top: 24px; }
+
+  /* Artwork */
+  .gallery { columns: 3 260px; column-gap: 20px; }
+  .gallery figure { break-inside: avoid; margin: 0 0 20px; }
+
+  /* About / contact */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; }
+  .links a { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .links a:first-child { border-top: 1px solid var(--line); }
+  .links a:hover { color: var(--ink); }   /* contact links: lavender at rest, white on hover (Amy) */
+  footer { padding: 88px 0 48px; font-size: 14px; color: var(--muted); }
+  /* Kelp along the bottom of the homepage, full width, sitting on the page's bottom edge. */
+  footer:has(.footer-kelp) { padding-bottom: 0; }
+  .footer-kelp { display: block; width: 100%; height: auto; margin-top: 40px; }
+
+  @media (max-width: 860px) {
+    .proof { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .proof div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .feature, .case-head, .about { grid-template-columns: minmax(0,1fr); }
+    .facts { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .grid, .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    nav a { margin-left: 16px; }
+  }
+  @media (max-width: 560px) {
+    .grid, .metrics, .pair { grid-template-columns: minmax(0,1fr); }
+    .phones { grid-template-columns: 1fr 1fr; }
+    nav a:not(:last-child) { display: none; }
+  }
+
+  /* Case-study cards as buttons: the whole card lifts and lights on hover, presses in on click,
+     and opens the full article in a new tab. */
+  .card-btn { position: relative; cursor: pointer; }
+  .card-btn:hover, .card-btn:active { color: var(--ink); }   /* the card text stays white; only the frame and CTA light up */
+  .card-btn:hover { transform: translateY(-4px); border-color: var(--link); background: #121216;
+    box-shadow: 0 0 0 1px var(--link), 0 24px 60px -28px rgba(201, 191, 255, .45); }
+  .card-btn:active { transform: translateY(-1px) scale(.992); background: #0b0b0e;
+    box-shadow: 0 0 0 1px var(--link), 0 8px 24px -16px rgba(201, 191, 255, .5); transition-duration: .08s; }
+  .card-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  .card-btn img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .card-btn:hover img { transform: scale(1.02); }
+  .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; font-weight: 500;
+    color: var(--link); border: 1px solid #3a3580; border-radius: 99px; padding: 8px 16px; transition: background-color .2s, color .2s, border-color .2s; }
+  .cta .arrow { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .card-btn:hover .cta { background: var(--link); color: #0a0a0c; border-color: var(--link); }
+  .card-btn:hover .cta .arrow { transform: translate(2px, -2px); }
+  @media (prefers-reduced-motion: reduce) { .card-btn, .card-btn img, .cta .arrow { transition: none; } .card-btn:hover { transform: none; } .card-btn:hover img { transform: none; } }
+
+  /* Article pages */
+  .article-top { padding: 48px 0 0; }
+  .article-top .back { margin-top: 0; }
+  .article .case { border-top: 0; margin-top: 24px; padding-top: 24px; }
+  .article .case h2 { font-size: clamp(36px, 5vw, 60px); }
+
+  /* Case study previews: smaller, wholly clickable cards (share .card-btn states) */
+  .previews { display: grid; gap: 24px; }
+  .case-preview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 36px; align-items: center;
+    padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink);
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, background-color .25s; scroll-margin-top: calc(96px + var(--air)); }
+  /* Thumbnail bleeds to the card's left, top and bottom edges; its right edge (and the gap to the
+     text) stays put. contain:size keeps the image from setting the card height: the text does. */
+  .case-preview { overflow: hidden; }
+  .case-preview img { align-self: stretch; contain: size; width: calc(100% + 24px); height: calc(100% + 48px); min-height: 220px;
+    margin: -24px 0 -24px -24px; object-fit: cover; }
+  /* taller crop: keep each thumbnail's key content (titles, logos) in frame */
+  #digital-realty img, #krikey img { object-position: left center; }
+  #substrate img { object-position: right center; }   /* both won't fit the taller crop: show the student whole rather than a cut-off logo */
+  .case-preview h3 { font-size: clamp(24px, 2.4vw, 30px); margin-top: 2px; }
+  .case-preview p { margin: 10px 0 0; max-width: 60ch; }
+  .case-preview .meta { margin-top: 4px; }
+  @media (max-width: 860px) { .case-preview { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    /* stacked: the image bleeds across the top instead */
+    .case-preview img { contain: none; aspect-ratio: 16 / 9; width: calc(100% + 48px); height: auto; min-height: 0; margin: -24px -24px 0; } }
+
+  /* Artwork: finished piece crossfades to its pencil sketch on hover / focus / tap */
+  .swap { position: relative; cursor: zoom-in; }
+  .swap img { width: 100%; }
+  .swap .swap-alt { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .swap:hover .swap-alt, .swap:focus .swap-alt, .swap:focus-within .swap-alt { opacity: 1; }
+  .swap:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .swap .swap-alt { transition: none; } }
+
+  /* Live now: the current Digital Realty map, between the hero and Selected work */
+  .live-now { padding-top: 64px; }   /* a scoche more air below the hero */
+  .live-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: 28px; }
+  .live-head h2 { margin: 0; }
+  .live-label { display: flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; font-weight: 500; }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: live-pulse 2s ease-out infinite; }
+  @keyframes live-pulse { 0% { box-shadow: 0 0 0 0 rgba(61, 220, 132, .55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(61, 220, 132, 0); } }
+  .live-copy { margin: 0; color: var(--ink); max-width: 52ch; }
+  /* The map video fills the card edge to edge and takes its rounded corners (no inner frame). */
+  .live-shot { display: block; position: relative; padding: 0; background: #c9d7d5; border: 1px solid var(--line); border-radius: 0; overflow: hidden; isolation: isolate;
+    transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, background-color .25s, border-radius .3s cubic-bezier(.2,.8,.2,1); }
+  .live-shot:hover, .live-shot:focus-visible { border-radius: 14px; }   /* sharp at rest, rounds on hover */
+  .live-shot img, .live-video { width: 100%; height: auto; display: block; }
+  .live-cta { position: absolute; left: 12px; bottom: 12px;   /* sits over the recording's cookie badge */ margin: 0; background: rgba(10, 10, 12, .82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .live-links { font-size: 15px; color: var(--muted); margin: 14px 0 0; }
+  @media (max-width: 860px) { .live-head { grid-template-columns: minmax(0, 1fr); gap: 12px; } .live-cta { left: 8px; bottom: 8px; font-size: 13px; padding: 6px 12px; } }
+  @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+
+  /* Scroll hint: a down arrow that eases in at the bottom of the first screen, bobs, and slides
+     off for good once the visitor starts scrolling (they've realized there's more). */
+  .scroll-hint { position: fixed; left: 50%; bottom: 28px; z-index: 6; width: 44px; height: 44px; margin-left: -22px;
+    display: grid; place-items: center; border-radius: 50%; color: var(--ink); border: 1px solid rgba(242, 242, 245, .35);
+    background: rgba(0, 0, 0, .35); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); text-decoration: none;
+    opacity: 0; transform: translateY(16px); pointer-events: none;
+    transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), border-color .2s, color .2s; }
+  .scroll-hint svg { width: 18px; height: 18px; animation: hint-bob 1.8s ease-in-out infinite; }
+  .scroll-hint.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  .scroll-hint.gone { opacity: 0; transform: translateY(40px); pointer-events: none; transition: opacity .45s ease, transform .5s cubic-bezier(.5,0,.75,0); }
+  .scroll-hint:hover { color: var(--link); border-color: var(--link); }
+  @keyframes hint-bob { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .scroll-hint svg { animation: none; } .scroll-hint { transition: opacity .3s; transform: none; } }
+
+  /* Fish chatter: pixel-art thought bubbles the guppies "think" every minute or so
+     (guppies/hero-guppies.js positions them over the speaking fish). Square-stepped corners
+     via clip-path, a trail of pixel dots down to the fish, and a stepped pop in and out. */
+  .fish-say { position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; width: max-content; max-width: 190px; }
+  .fish-say .say-box { display: block; font-family: "Silkscreen", ui-monospace, monospace; font-size: 12px; line-height: 1.4;
+    color: #0b0b12; background: #eef0ff; padding: 8px 11px 9px;
+    clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px),
+      calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+    transform: scale(0); transform-origin: 50% 100%; transition: transform .2s steps(3, end); }
+  .fish-say::before, .fish-say::after { content: ""; position: absolute; left: 50%; background: #eef0ff; opacity: 0; transition: opacity 0s .2s; }
+  .fish-say::before { width: 6px; height: 6px; bottom: -11px; margin-left: -9px; }
+  .fish-say::after { width: 3px; height: 3px; bottom: -20px; margin-left: -14px; }
+  .fish-say.on .say-box { transform: scale(1); }
+  .fish-say.on::before, .fish-say.on::after { opacity: 1; transition-delay: 0s; }
+
+  /* Amy's pixel hand: the pointer over anything clickable. While the mouse button is down
+     (html.hand-down, set in the page script) it swaps to a squashed frame: the hand pushes down. */
+  a, button, summary, [role="button"], .card-btn {
+    cursor: url("../assets/cursor-hand.png") 7 1, pointer;
+    cursor: image-set(url("../assets/cursor-hand.png") 1x, url("../assets/cursor-hand@2x.png") 2x) 7 1, pointer;
+  }
+  .hand-down a, .hand-down button, .hand-down summary, .hand-down [role="button"], .hand-down .card-btn {
+    cursor: url("../assets/cursor-hand-press.png") 7 1, pointer;
+    cursor: image-set(url("../assets/cursor-hand-press.png") 1x, url("../assets/cursor-hand-press@2x.png") 2x) 7 1, pointer;
+  }

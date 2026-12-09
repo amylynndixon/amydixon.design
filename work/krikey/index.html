@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krikey: A design system for AR games — Amy Dixon</title>
+<meta name="description" content="Case study by Amy Dixon: Krikey is a metaverse gaming app, one of the most popular AR apps in India, where players create avatars and compete with friends. The UI was inconsis…">
+<link rel="icon" href="../../assets/monocyte_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Gloock&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+</head>
+<body class="article">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../../"><span class="mark-name">Amy Dixon</span><span class="mark-role">Product/Experience Designer</span></a>
+    <nav aria-label="Primary">
+      <a href="../../#case-studies">Work</a>
+      <a href="../../#artwork">Artwork</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+  <div class="article-top"><a class="back" href="../../#case-studies">← All work</a></div>
+  <article class="case" id="krikey" aria-labelledby="kr-h">
+    <div class="case-head">
+      <div>
+        <span class="tag">Krikey</span>
+        <h2 id="kr-h">A design system for AR games</h2>
+        <p>Krikey is a metaverse gaming app, one of the most popular AR apps in India, where players create avatars and compete with friends. The UI was inconsistent and the design team was handing off static screens through Sketch and InVision.</p>
+        <p>I moved the team to Figma, mentored them in prototyping, and helped build a design system mirrored as prefab variants in Unity: button states, localization scaling rules, modals, and a speech bubble with an off-screen indicator for AR. I also wrote a designer-to-developer handoff proposal to close the gap between design and implementation.</p>
+      </div>
+      <dl class="facts">
+        <dt>Role</dt><dd>Product designer, one of five; Figma mentor</dd>
+        <dt>Games</dt><dd>Yaatra, Run Ji Run</dd>
+        <dt>Tools</dt><dd>Figma, Unity</dd>
+      </dl>
+    </div>
+    <div class="phones">
+      <figure><video src="../../assets/AvatarCreator_devHi.mp4" aria-label="Redesigned avatar creator" autoplay muted loop playsinline preload="metadata" width="600" height="1300"></video><figcaption>Avatar creator, redesigned.</figcaption></figure>
+      <figure><video src="../../assets/YaatraTraining_Shot.mp4" aria-label="Yaatra training chapter with new speech bubble" autoplay muted loop playsinline preload="metadata" width="600" height="1300"></video><figcaption>Yaatra training chapter.</figcaption></figure>
+      <figure><video src="../../assets/RJR-Revival.mp4" aria-label="Run Ji Run revival feature prototype" autoplay muted loop playsinline preload="metadata" width="600" height="1300"></video><figcaption>Run Ji Run revival.</figcaption></figure>
+    </div>
+    <a class="back" href="../../#case-studies">← All work</a>
+  </article>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Amy Dixon</div>
+</footer>
+<script>
+(() => { const h = document.querySelector("header.top"), f = () => h.classList.toggle("scrolled", scrollY > 8); f(); addEventListener("scroll", f, { passive: true }); })();
+</script>
+<script>
+/* Pixel hand cursor: show the pressed frame while the mouse button is down. */
+(() => { const r = document.documentElement;
+  addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') r.classList.add('hand-down'); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => r.classList.remove('hand-down')));
+})();
+</script>
+</body>
+</html>
