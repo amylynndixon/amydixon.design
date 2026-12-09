@@ -542,3 +542,6 @@
     background:
       radial-gradient(ellipse 120% 95% at 60% 45%, transparent 35%, rgba(0, 0, 0, .55) 100%),
       linear-gradient(rgba(6, 8, 20, .58), rgba(6, 8, 20, .58)); }
+  /* Tighter hero (Amy): less image band above and below the text box, and a shorter gap to the intro. */
+  .cs-cover { padding: 44px 0 52px; }
+  .cs-hero > .cs-intro { margin-top: 36px; }
