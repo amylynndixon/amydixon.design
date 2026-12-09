@@ -566,3 +566,10 @@
   /* Side-by-side comparisons: every image the same height, so the captions line up. */
   .cs-compare .cs-figure img { aspect-ratio: 2 / 1; object-fit: cover; object-position: top center; }
   .cs-section p.live-label { font-size: 13px; line-height: 1.4; }
+  /* Right column under the hero: documentation links, then the "just launched" update. */
+  .cs-intro-side { display: grid; gap: 28px; }
+  .cs-launch p { font-size: 15px; line-height: 1.6; margin: 0; }
+  .cs-launch p.live-label { font-size: 12px; margin-bottom: 10px; }
+  .cs-launch-title { font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
+  .cs-launch .cs-figure { margin-top: 14px; }
+  .cs-launch figcaption { font-size: 13px; }
