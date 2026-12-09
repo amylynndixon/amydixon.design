@@ -573,3 +573,5 @@
   .cs-launch-title { font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
   .cs-launch .cs-figure { margin-top: 14px; }
   .cs-launch figcaption { font-size: 13px; }
+  .cs-section p.cs-bridge { font-style: italic; color: var(--muted); margin: 0; }
+  .cs-section:has(> .cs-bridge) { margin-top: 32px; }
