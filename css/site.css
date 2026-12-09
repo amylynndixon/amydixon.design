@@ -520,3 +520,17 @@
     .cs-cover-img { height: 100%; opacity: 1; -webkit-mask-image: none; mask-image: none; }
     .cs-cover-inner::before { right: -50vw; background: color-mix(in srgb, var(--paper) 78%, transparent); }
   }
+
+  /* Hero, take 4 (Amy's sketch): the image fills a full-width band with a sharp bottom edge; the text
+     sits in a solid black box with sharp edges, running in from the page's left edge, with the image
+     showing above, below and to the right of it. */
+  .cs-cover { padding: 72px 0 104px; min-height: 0; }
+  .cs-cover-inner { padding: 44px 28px 48px; }
+  .cs-cover-inner::before { top: 0; bottom: 0; left: -50vw; right: calc(100% - 860px); background: var(--paper); }
+  .cs-cover-inner .article-top { position: static; padding: 0 0 28px; }
+  .cs-cover .cs-eyebrow { margin-top: 0; }
+  @media (max-width: 860px) {
+    .cs-cover { padding: 48px 0 64px; }
+    .cs-cover-inner::before { right: 0; left: 0; background: var(--paper); }
+    .cs-cover-inner { margin: 0 16px; padding: 28px 20px 32px; }
+  }
