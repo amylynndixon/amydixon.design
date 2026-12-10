@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Gloock&family=Silkscreen&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=8aa1aa03">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -256,7 +256,7 @@
 <script>
 (() => { const h = document.querySelector("header.top"), f = () => h.classList.toggle("scrolled", scrollY > 8); f(); addEventListener("scroll", f, { passive: true }); })();
 </script>
-<script src="js/field.js"></script>
+<script src="js/field.js?v=8c295f08"></script>
 <script>
 /* Small screens: put "discover the world." on one line if it fits even at full hover weight;
    otherwise keep the break after "discover". Measured, so the hover swell can never rewrap it. */
@@ -265,17 +265,25 @@
   if (!em) return;
   const mq = matchMedia('(max-width: 860px)');
   const MAX = '"wght" 900, "SOFT" 100, "WONK" 1, "opsz" 44';
+  // Measured on an invisible copy of the headline, so the visitor never sees the full-weight test.
+  // (Measuring the real one made it flash bold on iPhones, where Safari's toolbar resizing the
+  // window while scrolling re-ran this.) Only a real width change re-measures.
+  let lastW = 0;
   function fit() {
-    if (!mq.matches) { h1.classList.remove('em-one-line'); return; }
-    const chars = [...em.querySelectorAll('.ch')], saved = chars.map(c => c.style.fontVariationSettings);
-    chars.forEach(c => { c.style.transition = 'none'; c.style.fontVariationSettings = ''; });
-    const prevEm = em.style.fontVariationSettings;
-    em.style.fontVariationSettings = MAX;               // widest the phrase can ever get
-    h1.classList.add('em-one-line');
-    const top = em.getClientRects(), oneLine = top.length > 0 && [...top].every(r => Math.abs(r.top - top[0].top) < 2);
-    if (!oneLine) h1.classList.remove('em-one-line');
-    em.style.fontVariationSettings = prevEm;
-    chars.forEach((c, i) => { c.style.fontVariationSettings = saved[i]; c.style.transition = ''; });
+    if (!mq.matches) { h1.classList.remove('em-one-line'); lastW = 0; return; }
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    const probe = h1.cloneNode(true);
+    probe.setAttribute('aria-hidden', 'true');
+    probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;left:0;top:0;width:${h1.offsetWidth}px`;
+    probe.classList.add('em-one-line');
+    probe.querySelectorAll('.ch').forEach(c => { c.style.transition = 'none'; c.style.fontVariationSettings = ''; });
+    const pem = probe.querySelector('em');
+    pem.style.fontVariationSettings = MAX;              // widest the phrase can ever get
+    h1.parentNode.append(probe);
+    const rects = pem.getClientRects(), oneLine = rects.length > 0 && [...rects].every(r => Math.abs(r.top - rects[0].top) < 2);
+    probe.remove();
+    h1.classList.toggle('em-one-line', oneLine);
   }
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fit);
   addEventListener('resize', fit, { passive: true });
