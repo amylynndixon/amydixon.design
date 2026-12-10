@@ -225,20 +225,22 @@
   /* Case-study cards as buttons: the whole card lifts and lights on hover, presses in on click,
      and opens the full article in a new tab. */
   .card-btn { position: relative; cursor: pointer; }
-  .card-btn:hover, .card-btn:active { color: var(--ink); }   /* the card text stays white; only the frame and CTA light up */
-  .card-btn:hover { transform: translateY(-4px); border-color: var(--link); background: #121216;
+  .card-btn:hover, .card-btn.in-view, .card-btn:active { color: var(--ink); }   /* the card text stays white; only the frame and CTA light up */
+  /* .in-view: on phones and touch screens, the card nearest the middle of the screen lights up as if
+     hovered (Amy, 2026-12-09), so all a visitor has to do is tap it. */
+  .card-btn:hover, .card-btn.in-view { transform: translateY(-4px); border-color: var(--link); background: #121216;
     box-shadow: 0 0 0 1px var(--link), 0 24px 60px -28px rgba(201, 191, 255, .45); }
   .card-btn:active { transform: translateY(-1px) scale(.992); background: #0b0b0e;
     box-shadow: 0 0 0 1px var(--link), 0 8px 24px -16px rgba(201, 191, 255, .5); transition-duration: .08s; }
   .card-btn:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
   .card-btn img { transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-  .card-btn:hover img { transform: scale(1.02); }
+  .card-btn:hover img, .card-btn.in-view img { transform: scale(1.02); }
   .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; font-weight: 500;
     color: var(--link); border: 1px solid #3a3580; border-radius: 99px; padding: 8px 16px; transition: background-color .2s, color .2s, border-color .2s; }
   .cta .arrow { transition: transform .25s cubic-bezier(.2,.8,.2,1); }
-  .card-btn:hover .cta { background: var(--link); color: #0a0a0c; border-color: var(--link); }
-  .card-btn:hover .cta .arrow { transform: translate(2px, -2px); }
-  @media (prefers-reduced-motion: reduce) { .card-btn, .card-btn img, .cta .arrow { transition: none; } .card-btn:hover { transform: none; } .card-btn:hover img { transform: none; } }
+  .card-btn:hover .cta, .card-btn.in-view .cta { background: var(--link); color: #0a0a0c; border-color: var(--link); }
+  .card-btn:hover .cta .arrow, .card-btn.in-view .cta .arrow { transform: translate(2px, -2px); }
+  @media (prefers-reduced-motion: reduce) { .card-btn, .card-btn img, .cta .arrow { transition: none; } .card-btn:hover, .card-btn.in-view { transform: none; } .card-btn:hover img, .card-btn.in-view img { transform: none; } }
 
   /* Article pages */
   .article-top { padding: 48px 0 0; }
@@ -612,6 +614,8 @@
   @media (prefers-reduced-motion: reduce) { .cs-toc, .cs-toc * { transition: none !important; } }
 
   /* ─── Phones (Amy, 2026-12-09): mobile refinement pass ─────────────────────────────────── */
+  /* Scroll-lit cards ease in a little slower than a mouse hover, so the light-up reads as a gentle wake. */
+  @media (hover: none), (max-width: 860px) { .case-preview, .case-preview .cta, .case-preview img { transition-duration: .5s; } }
   /* Contents nav on phones/tablets: a floating ✰ button bottom-right; tap it for the section list. */
   .cs-toc-fab { display: none; }
   @media (max-width: 1080px) {

@@ -287,6 +287,7 @@
    letter's weight/softness tracks cursor distance. */
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const TOUCH = matchMedia('(hover: none)').matches;   // phones and tablets
   const swell = (em, REACH) => {
   if (!em) return;
   em.setAttribute('aria-label', em.textContent.replace(/\s+/g, ' ').trim());
@@ -317,16 +318,56 @@
       set(s, Math.pow(Math.max(0, 1 - d / REACH), 1.5));
     }
   }
-  addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch') return;
+  const track = (x, y) => {
     const b = em.getBoundingClientRect();
-    mx = e.clientX; my = e.clientY;
+    mx = x; my = y;
     const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
     if (near || on) { on = near; if (!raf) raf = requestAnimationFrame(update); }
-  }, { passive: true });
+  };
+  const release = () => { if (on) { on = false; if (!raf) raf = requestAnimationFrame(update); } };
+  if (TOUCH) {
+    // Phones (Amy, 2026-12-09): the letters swell only under a finger, and settle when it lifts.
+    // Mouse-style events are ignored here; phones send stray ones that made the swell flicker.
+    const t = e => { const p = e.touches[0]; if (p) track(p.clientX, p.clientY); };
+    addEventListener('touchstart', t, { passive: true });
+    addEventListener('touchmove', t, { passive: true });
+    addEventListener('touchend', release, { passive: true });
+    addEventListener('touchcancel', release, { passive: true });
+  } else {
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY); }, { passive: true });
+  }
   };
   swell(document.querySelector('.hero h1 em'), 170);
   swell(document.querySelector('.biz-name'), 110);
+})();
+/* Case-study cards on phones / touch screens: the card in the middle of the screen lights up (the
+   hover look) as you scroll past, so it reads as ready to tap. Desktop keeps real hover. */
+(() => {
+  const mq = matchMedia('(hover: none), (max-width: 860px)');
+  const cards = [...document.querySelectorAll('.case-preview')];
+  if (!cards.length) return;
+  let raf = 0;
+  const pick = () => { raf = 0;
+    let best = null, bestScore = 0;
+    if (mq.matches) {
+      const vh = innerHeight;
+      for (const c of cards) {
+        const r = c.getBoundingClientRect();
+        const seen = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+        // "Majority" in view: most of the card is on screen (or it fills most of the screen).
+        const share = Math.max(seen / r.height, seen / vh);
+        if (share < .6) continue;
+        const score = share - Math.abs((r.top + r.bottom) / 2 - vh / 2) / vh;   // favour the most central
+        if (score > bestScore) { bestScore = score; best = c; }
+      }
+    }
+    for (const c of cards) c.classList.toggle('in-view', c === best);
+  };
+  const queue = () => { if (!raf) raf = requestAnimationFrame(pick); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  mq.addEventListener('change', queue);
+  pick();
 })();
 /* Business card easter egg: clicking the asterisk flashes Amy's photo for a moment. */
 (() => {

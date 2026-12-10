@@ -354,11 +354,22 @@ document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').ad
   const set = (sp, k, base) => { sp.style.fontVariationSettings = `"wght" ${base + (900 - base) * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`; sp.style.setProperty('--k', k.toFixed(3)); };
   const update = () => { raf = 0; for (const t of targets) for (const sp of t.chars) { if (!t.on) { sp.style.fontVariationSettings = ''; sp.style.removeProperty('--k'); continue; }
     const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, (r.top + r.height / 2 - my) * 1.6); set(sp, Math.pow(Math.max(0, 1 - d / REACH), 1.5), t.base); } };
-  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; mx = e.clientX; my = e.clientY; let dirty = false;
+  const track = (x, y) => { mx = x; my = y; let dirty = false;
     for (const t of targets) { const b = t.el.getBoundingClientRect();
       const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
       if (near || t.on) { t.on = near; dirty = true; } }
-    if (dirty && !raf) raf = requestAnimationFrame(update); }, { passive: true });
+    if (dirty && !raf) raf = requestAnimationFrame(update); };
+  const release = () => { let dirty = false; for (const t of targets) if (t.on) { t.on = false; dirty = true; } if (dirty && !raf) raf = requestAnimationFrame(update); };
+  if (matchMedia('(hover: none)').matches) {
+    // Phones: swell only under a finger, settle when it lifts; stray mouse-style events are ignored.
+    const t = e => { const p = e.touches[0]; if (p) track(p.clientX, p.clientY); };
+    addEventListener('touchstart', t, { passive: true });
+    addEventListener('touchmove', t, { passive: true });
+    addEventListener('touchend', release, { passive: true });
+    addEventListener('touchcancel', release, { passive: true });
+  } else {
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY); }, { passive: true });
+  }
 })();
 /* Hero video: hold on the poster frame for visitors who prefer reduced motion. */
 (() => { const v = document.querySelector('video.cs-cover-img'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
