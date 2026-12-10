@@ -667,3 +667,40 @@
     .cs-section .cs-quote p { font-size: 16.5px; line-height: 1.5; }
     .cs-section .cs-quote p.cs-quote-label { font-size: 12px; }
   }
+
+  /* ─── Case-study patterns added with Substrate (2026-12-09) ─────────────────────────────── */
+  .cs-video-play img { width: 100%; height: 100%; object-fit: cover; }
+  /* Two figures side by side at the wide measure (no cropping, unlike .cs-compare). */
+  .cs-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; max-width: 1000px; margin: 40px auto 0; }
+  .cs-pair .cs-figure { margin: 0; }
+  .cs-pair + .cs-section, .cs-pair + .cs-pair { margin-top: 48px; }
+  .cs-pair + .cs-pair { margin-top: 24px; }
+  .cs-pair-cap { grid-column: 1 / -1; margin: -8px 0 0; font-size: 14px; color: var(--muted); }
+  /* A medium-width figure (portrait-ish sketches) centred on the reading column. */
+  .cs-figure.cs-mid { max-width: 720px; margin-left: auto; margin-right: auto; }
+  /* Full-bleed section banner, cropped to a band. */
+  .cs-banner img { height: clamp(220px, 34vw, 480px); object-fit: cover; object-position: center; }
+  /* Stacked images that read as one document (style guide pages). */
+  .cs-stack img + img { margin-top: 0; }
+  /* User need → goal cards. */
+  .cs-needs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 28px 0 0; }
+  .cs-need { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .cs-section .cs-need p { font-size: 15.5px; line-height: 1.6; margin: 0; }
+  .cs-section .cs-need p.cs-need-k { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+  .cs-section .cs-need p.cs-goal-k { color: var(--link); margin-top: 14px; }
+  .cs-section .cs-need p.cs-need-v { font-style: italic; }
+  /* Image carousel (arrows + keyboard; swipe on touch). */
+  .cs-carousel-frame { position: relative; }
+  .cs-carousel-track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: #fff; }
+  .cs-carousel-track::-webkit-scrollbar { display: none; }
+  .cs-carousel-track li { flex: 0 0 100%; scroll-snap-align: start; }
+  .cs-carousel-track:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  .cs-carousel-prev, .cs-carousel-next { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.15); background: rgba(10,10,14,.78); color: #fff; font-size: 18px; display: grid; place-items: center; padding: 0; }
+  .cs-carousel-prev { left: 12px; } .cs-carousel-next { right: 12px; }
+  .cs-carousel-prev:hover, .cs-carousel-next:hover { background: var(--link); color: #0a0a0c; }
+  .cs-carousel-count { font-variant-numeric: tabular-nums; color: var(--ink); margin-right: 8px; }
+  @media (max-width: 860px) {
+    .cs-pair, .cs-needs { grid-template-columns: minmax(0, 1fr); }
+    .cs-carousel-prev, .cs-carousel-next { width: 36px; height: 36px; font-size: 15px; }
+  }
