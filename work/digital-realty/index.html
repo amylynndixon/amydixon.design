@@ -361,12 +361,22 @@ document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').ad
     if (dirty && !raf) raf = requestAnimationFrame(update); };
   const release = () => { let dirty = false; for (const t of targets) if (t.on) { t.on = false; dirty = true; } if (dirty && !raf) raf = requestAnimationFrame(update); };
   if (matchMedia('(hover: none)').matches) {
-    // Phones: swell only under a finger, settle when it lifts; stray mouse-style events are ignored.
-    const t = e => { const p = e.touches[0]; if (p) track(p.clientX, p.clientY); };
-    addEventListener('touchstart', t, { passive: true });
-    addEventListener('touchmove', t, { passive: true });
-    addEventListener('touchend', release, { passive: true });
-    addEventListener('touchcancel', release, { passive: true });
+    // Phones (Amy, 2026-12-09): no touch or hover. Each piece (title phrase, each metric) gets one swell
+    // rolling across its letters when it comes into view, then settles. Once per page view.
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const chars = targets.find(t => t.el === e.target).chars, base = e.target.matches('.metric b') ? 620 : 420;
+      const t0 = performance.now(), DUR = 1400, n = chars.length;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / DUR), c = -0.15 + p * 1.3;
+        chars.forEach((s, i) => set(s, Math.max(0, 1 - Math.abs(i / Math.max(1, n - 1) - c) / .25) ** 1.5, base));
+        if (p < 1) requestAnimationFrame(step);
+        else chars.forEach(s => { s.style.fontVariationSettings = ''; s.style.removeProperty('--k'); });
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .9 });
+    targets.forEach(t => io.observe(t.el));
   } else {
     addEventListener('pointermove', e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY); }, { passive: true });
   }

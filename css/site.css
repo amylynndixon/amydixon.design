@@ -122,7 +122,7 @@
   /* Explicit break keeps line 1 fixed; no max-width, so "experience" has room to swell on hover without wrapping. */
   /* Small screens: "experience" and "the world." each get their own line, so the hover swell
      never pushes a word onto another line; no width cap on the headline. */
-  .br-sm { display: none; }
+  .br-sm, .br-xs { display: none; }
   @media (max-width: 860px) { .br-lg { display: none; } .br-sm { display: inline; } h1 { max-width: none; }
     h1.em-one-line .br-em { display: none; } }
   /* "discover the world." — variable-font treatment. Letters near the cursor swell in weight,
@@ -650,6 +650,9 @@
     .mark-role { font-size: 14px; }
     /* The phone header is taller (links row), so anchor jumps stop lower. */
     .cs-section h2[id], .cs-section[id], .case-preview { scroll-margin-top: calc(var(--air) + 116px); }
+    /* Tagline on phones: "I design new ways / for people / to discover / the world." ("to" sits with "discover"). */
+    .br-sm { display: none; }
+    .br-xs { display: inline; }
     /* The scroll hint sat on the hero paragraph; phones scroll by instinct, so it goes. */
     .scroll-hint { display: none; }
     /* Case-study cards: trim the description to three lines. */

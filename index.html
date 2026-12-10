@@ -43,7 +43,7 @@
   <!-- HERO -->
   <div class="hero">
     <div class="hero-copy">
-    <h1>I design new ways for<br class="br-lg"> people to<br class="br-sm"> <em>discover<br class="br-em"> the world.</em></h1>
+    <h1>I design new ways<br class="br-xs"> for<br class="br-lg"> people<br class="br-xs"> to<br class="br-sm"> <em>discover<br class="br-em"> the world.</em></h1>
     <p class="lede">Hi, I'm Amy. I'm an end-to-end designer and strategist who combines systems thinking with visual storytelling to help people learn, explore, and engage with the world in new ways. My background spans biomedical animation, edTech, AR games, interactive maps, and digital experiences. I trained as a fine artist and medical illustrator, eventually co-founding an edTech startup and transitioning to designing and building digital products.</p>
     </div>
     <div class="hero-pond" aria-hidden="true"></div>
@@ -326,13 +326,20 @@
   };
   const release = () => { if (on) { on = false; if (!raf) raf = requestAnimationFrame(update); } };
   if (TOUCH) {
-    // Phones (Amy, 2026-12-09): the letters swell only under a finger, and settle when it lifts.
-    // Mouse-style events are ignored here; phones send stray ones that made the swell flicker.
-    const t = e => { const p = e.touches[0]; if (p) track(p.clientX, p.clientY); };
-    addEventListener('touchstart', t, { passive: true });
-    addEventListener('touchmove', t, { passive: true });
-    addEventListener('touchend', release, { passive: true });
-    addEventListener('touchcancel', release, { passive: true });
+    // Phones (Amy, 2026-12-09): no touch or hover. When the words come into view, one swell rolls
+    // across the letters, left to right, and they settle. Once per page view.
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const t0 = performance.now(), DUR = 1600, n = chars.length;
+      const step = now => {
+        const p = Math.min(1, (now - t0) / DUR), c = -0.15 + p * 1.3;   // wave centre, sweeps past both ends
+        chars.forEach((s, i) => set(s, Math.max(0, 1 - Math.abs(i / Math.max(1, n - 1) - c) / .22) ** 1.5));
+        if (p < 1) requestAnimationFrame(step);
+        else chars.forEach(s => { s.style.fontVariationSettings = ''; s.style.removeProperty('--k'); });
+      };
+      requestAnimationFrame(step);
+    }, { threshold: .9 }).observe(em);
   } else {
     addEventListener('pointermove', e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY); }, { passive: true });
   }
