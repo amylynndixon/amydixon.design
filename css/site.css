@@ -220,7 +220,6 @@
   @media (max-width: 560px) {
     .grid, .metrics, .pair { grid-template-columns: minmax(0,1fr); }
     .phones { grid-template-columns: 1fr 1fr; }
-    nav a:not(:last-child) { display: none; }
   }
 
   /* Case-study cards as buttons: the whole card lifts and lights on hover, presses in on click,
@@ -586,7 +585,7 @@
   .cs-cover .metric b .w { white-space: nowrap; }
 
   /* Case-study contents rail (js/cs-toc.js): floats down the right side; folds to a rail of stars. */
-  .cs-section h2[id] { scroll-margin-top: calc(var(--air) + 96px); }
+  .cs-section h2[id], .cs-section[id] { scroll-margin-top: calc(var(--air) + 96px); }
   .cs-toc { position: fixed; right: 20px; top: 0; z-index: 8; max-height: calc(100vh - var(--air) - 100px); overflow: auto; width: 240px;
     background: color-mix(in srgb, var(--card) 88%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     border: 1px solid var(--line); border-radius: 10px; padding: 10px 8px 10px 12px; font-size: 13.5px;
@@ -610,5 +609,54 @@
   .cs-toc.is-folded:not(.is-peek) a span { display: none; }
   .cs-toc.is-folded:not(.is-peek) a i { font-size: 15px; }
   .cs-toc .cs-toc-fold svg { transition: transform .3s; }
-  @media (max-width: 1080px) { .cs-toc { display: none; } }
   @media (prefers-reduced-motion: reduce) { .cs-toc, .cs-toc * { transition: none !important; } }
+
+  /* ─── Phones (Amy, 2026-12-09): mobile refinement pass ─────────────────────────────────── */
+  /* Contents nav on phones/tablets: a floating ✰ button bottom-right; tap it for the section list. */
+  .cs-toc-fab { display: none; }
+  @media (max-width: 1080px) {
+    .cs-toc { top: auto !important; bottom: 16px; right: 16px; width: min(280px, calc(100vw - 32px)); max-height: 72vh;
+      background: color-mix(in srgb, var(--card) 96%, transparent); box-shadow: 0 18px 40px rgba(0,0,0,.6); }
+    .cs-toc.is-folded:not(.is-peek) { width: auto; padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
+    .cs-toc.is-folded:not(.is-peek) .cs-toc-bar, .cs-toc.is-folded:not(.is-peek) ol { display: none; }
+    .cs-toc.is-folded:not(.is-peek) .cs-toc-fab { display: grid; }
+    .cs-toc-fab { place-items: center; width: 48px; height: 48px; border-radius: 50%; padding: 0; border: 1px solid var(--link);
+      background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      color: var(--link); font-size: 22px; line-height: 1; box-shadow: 0 10px 26px rgba(0,0,0,.55); }
+    .cs-toc a { padding: 8px 4px; }   /* bigger tap targets */
+  }
+  @media (max-width: 860px) {
+    /* Header: a near-solid backing once scrolled, so the name never collides with text underneath. */
+    header.top.scrolled { background: color-mix(in srgb, var(--paper) 94%, transparent); }
+    /* Case-study card thumbnails run the full card width (the global img max-width was clipping them). */
+    .case-preview img { max-width: none; }
+    /* Device split: three short tiles in one row instead of a stack. */
+    .cs-split { flex-direction: row; gap: 8px; }
+    .cs-split div { padding: 10px 12px; }
+    .cs-split b { font-size: 24px; }
+    .cs-split span { font-size: 13px; }
+  }
+  @media (max-width: 560px) {
+    /* Nav: all four links in a compact row under the name; the speaker sits top-right. */
+    header.top .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 8px; row-gap: 6px; }
+    header.top nav { width: 100%; display: flex; gap: 20px; }
+    header.top nav a { margin-left: 0; font-size: 14px; }
+    header.top .sound-toggle { position: absolute; right: -4px; top: 10px; margin: 0; }
+    .mark-name { font-size: 26px; }
+    .mark-role { font-size: 14px; }
+    /* The phone header is taller (links row), so anchor jumps stop lower. */
+    .cs-section h2[id], .cs-section[id], .case-preview { scroll-margin-top: calc(var(--air) + 116px); }
+    /* The scroll hint sat on the hero paragraph; phones scroll by instinct, so it goes. */
+    .scroll-hint { display: none; }
+    /* Case-study cards: trim the description to three lines. */
+    .case-preview p:not(.meta) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+    /* Hero metrics: compact rows (number left, label right) instead of three tall boxes. */
+    .cs-cover .cs-glance { gap: 8px; }
+    .cs-cover .metric { display: flex; align-items: center; gap: 14px; padding: 10px 14px; }
+    .cs-cover .metric b { flex: none; min-width: 4.1em; font-size: 26px; margin: 0; }
+    .cs-cover .metric span { font-size: 13px; line-height: 1.35; }
+    /* Pain-point quote: a step smaller so it doesn't fill the screen. */
+    .cs-section .cs-quote { padding: 18px 18px; }
+    .cs-section .cs-quote p { font-size: 16.5px; line-height: 1.5; }
+    .cs-section .cs-quote p.cs-quote-label { font-size: 12px; }
+  }
