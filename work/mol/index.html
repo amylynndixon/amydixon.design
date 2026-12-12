@@ -1,5 +1,291 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex"><link rel="canonical" href="https://cases.amydixon.design/work/mol">
-<meta http-equiv="refresh" content="0; url=https://cases.amydixon.design/work/mol"><title>Amy Dixon</title>
-<script>location.replace('https://cases.amydixon.design/work/mol');</script></head>
-<body><p><a href="https://cases.amydixon.design/work/mol">Continue to https://cases.amydixon.design/work/mol</a></p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Better Learning Through Chemistry — Mol case study — Amy Dixon</title>
+<meta name="description" content="Case study: Amy Dixon, Art Director at Substrate Games, redesigned Mol, an NIH-funded mobile app for learning organic chemistry with interactive 3D molecules.">
+<link rel="icon" href="../../assets/monocyte_favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Gloock&family=Silkscreen&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css?v=5a746081">
+</head>
+<body class="article cs">
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../../"><span class="mark-name">Amy Dixon</span><span class="mark-role">Product/Experience Designer</span></a>
+    <nav aria-label="Primary">
+      <a href="../../#case-studies">Work</a>
+      <a href="../../#artwork">Artwork</a>
+      <a href="../../#about">About</a>
+      <a href="../../#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="cs-article" aria-labelledby="cs-title">
+
+  <!-- ─── Opening ─────────────────────────────────────────────────────────── -->
+  <header class="cs-hero">
+    <div class="cs-cover">
+      <img class="cs-cover-img" src="../../assets/mol/Mol_hands_learning_cover.webp" alt="" aria-hidden="true" width="1980" height="1080">
+      <div class="cs-cover-inner">
+        <p class="cs-eyebrow">Mol case study</p>
+        <h1 id="cs-title">Better Learning Through <em>Chemistry</em></h1>
+        <div class="cs-glance" aria-label="At a glance">
+          <div class="metric"><b>10%</b><span>average improvement in post-test scores after using Mol: a full letter grade</span></div>
+          <div class="metric"><b>100+</b><span>STEM students interviewed, plus 18 college chemistry instructors</span></div>
+          <div class="metric"><b>NIH</b><span>funding made Mol possible</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cs-intro">
+      <p class="cs-lede">If you’ve ever taken an Organic Chemistry class, you know how difficult it can be to develop a complete understanding of the subject.</p>
+      <div class="cs-intro-side">
+        <ul class="cs-docs">
+          <li><a href="work/substrate/" target="_blank" rel="noopener"><span class="cs-doc-name">Substrate case study ↗</span><span class="cs-doc-what">What Mol grew into: Phase II and a full company</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <div class="cs-body wrap">
+    <!-- ─── Overview ────────────────────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="Overview">Overview</h2>
+      <p>When I took the class several years back, I drew stick figures of molecules to help me learn core concepts and chemical structures, with dashes and wedges for days. This can be helpful in learning surface-level relationships of the atoms and molecules, but it provides very abstract, flat representations of much more three-dimensional (3D) structures.</p>
+    </section>
+    <figure class="cs-figure cs-wide">
+      <img src="../../assets/mol/chemHomework_RvsS.webp" alt="Pencil drawings of molecules on paper, with dashes and wedges marking their 3D shape and R/S labels" width="2048" height="1144" loading="lazy">
+      <figcaption>Photo of <a href="https://www.khanacademy.org/science/organic-chemistry/stereochemistry-topic/optical-activity/v/rs-system-practice-new" target="_blank" rel="noopener">traditional organic chemistry homework</a></figcaption>
+    </figure>
+
+    <!-- ─── Defining the problem ───────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="Defining the problem">Defining the problem</h2>
+      <p>The approach to teaching chemistry has changed little in the last 50 years. During a standard Organic Chemistry I course, students often require supplemental instruction or office hours help. It's not uncommon to invest many hours per week outside of class and still get a C in the course.</p>
+      <p>Some chemistry instructors encourage the use of <a href="https://www.amazon.com/Organic-Chemistry-Model-Pieces-Instructional/dp/B01NCU854K" target="_blank" rel="noopener">molecular model kits</a> to help students better understand the 3D nature of molecules, but they're time-consuming and don't provide real-time feedback.</p>
+      <p>After interviewing more than 100 STEM students and 18 college chemistry instructors across the US, the team at Substrate Games identified a universal need for a different teaching approach: one that supported the concept of incorporating 3D visualization and interactivity.</p>
+      <p class="pull">We set out to create a scalable &amp; adaptive game-based mobile learning platform, prioritizing engagement and accessibility, to improve students' understanding of fundamental concepts in science.</p>
+      <p>Mol is a mobile learning app for college-level students studying organic chemistry. Focusing on core concepts in organic chemistry I, Mol enables 3D visualization and interaction with molecules sourced from the PubChem database and is designed to be used whenever a better understanding of chemistry is desired.</p>
+    </section>
+
+    <!-- ─── The before ─────────────────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="The before">The Before</h2>
+      <p>I was brought on as Art Director for Substrate Games to help the team redesign Mol. When I started, Mol had already been in development for 4 months. At the time I began working, Mol consisted of a welcome screen, a dashboard, and an unfinished exercise, Chiral Centers. The team was currently conducting user research, allowing a small group of students and invite-only users to preview Mol on iOS and Android. The early version of the app showed potential yet ample room for improvement.</p>
+      <p>Below are some screenshots from Mol, version 1.0.</p>
+    </section>
+    <figure class="cs-figure cs-wide">
+      <img src="../../assets/mol/BeforeMol.webp" alt="Four screens from Mol version 1.0 on a coral background: the welcome screen, the exercise menu, a 2D molecule and a 3D molecule" width="1576" height="903" loading="lazy">
+    </figure>
+
+    <!-- ─── Understanding users ────────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="Understanding users">Understanding users</h2>
+      <p>My team conducted several types of user testing before and during development of Mol Chemistry. Initial user interviews were done in Iowa, with organic chemistry students and instructors from Drake University, Iowa State University, and Des Moines Area Community College (DMACC) to understand user needs and pain-points.</p>
+      <p>Those interviewed were students enrolled in Organic Chemistry I courses. Most were on track to develop careers in medicine, pharmacy, or a similar field. Reviewing information from 14 user interviews (involving both students and instructors), a list of user needs was identified.</p>
+      <div class="cs-needs cs-needs-stack cs-goals-pop">
+        <div class="cs-need">
+          <p class="cs-need-k">User need</p>
+          <p class="cs-need-v">– intuitive exercises, focusing on two difficult concepts (stereoisomers and reaction mechanisms), that maximize learning potential and correspond to course material<br>– ability to use anywhere</p>
+          <p class="cs-need-k cs-goal-k">Goal:</p>
+          <p>design a mobile app for iOS and Android with a total of 5 exercises, focusing on molecular interaction, covering fundamental organic chemistry concepts, especially stereoisomers, that reinforce understanding and are tailored to different learning styles</p>
+        </div>
+        <div class="cs-need">
+          <p class="cs-need-k">User need</p>
+          <p class="cs-need-v">– the ability to display procedurally generated, accurate molecular data to assist in a lab setting (showing chemical properties/safety information) and general study</p>
+          <p class="cs-need-k cs-goal-k">Goal:</p>
+          <p>create a molecule viewer with a sandbox component that allows students to search for molecules using data from the <a href="https://pubchem.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubChem database</a></p>
+        </div>
+        <div class="cs-need">
+          <p class="cs-need-k">User need</p>
+          <p class="cs-need-v">– interaction with molecules and the ability to switch between 3D/2D visualization, with 2D visualization acting as a stepping stone from the class material to 3D models<br>– requisite information to help solve problems (atom ID key, definitions, etc)</p>
+          <p class="cs-need-k cs-goal-k">Goal:</p>
+          <p>create simple, intuitive, and engaging UI that makes use of interaction design to convey meaning; should enable switching between different visualization modes and include all relevant information to solve problems within each exercise</p>
+        </div>
+        <div class="cs-need">
+          <p class="cs-need-k">User need</p>
+          <p class="cs-need-v">– ability to sync content with course dashboard</p>
+          <p class="cs-need-k cs-goal-k">Goal:</p>
+          <p>develop a dashboard that displays user progress for each exercise, with functionality to connect to social media or course software</p>
+        </div>
+      </div>
+    </section>
+    <figure class="cs-figure cs-wide">
+      <img src="../../assets/mol/Sketches.webp" alt="Pencil sketches of Mol's expanded design: the home screen, exercise menus, the R vs S and Chiral Centers exercises, and notes on key changes" width="1170" height="748" loading="lazy">
+    </figure>
+
+    <!-- ─── Design & development ───────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="Design &amp; development">Design &amp; Development</h2>
+      <p>We encountered several design challenges while developing Mol. One of the first was deciding on primary and secondary colors that really complemented the content while not clashing with it. We make use of the <a href="https://en.wikipedia.org/wiki/CPK_coloring" target="_blank" rel="noopener">CPK color system</a> to identify atoms, and that uses a lot of fundamental colors. I wanted to use something that wasn't already being used within the atomic identification system that felt scientific, yet was also edgy and fun.</p>
+      <p>Using Google's <a href="https://material.io/design/" target="_blank" rel="noopener">material design language</a>, I created several brand styles using different color swatches. The team and I agreed that the version consisting of a primary gray, accented by a secondary bright turquoise, mixed with a rich red for the logo and punctuated UI elements was the best choice.</p>
+    </section>
+    <figure class="cs-figure cs-wide">
+      <img src="../../assets/mol/molBranding_swatches.webp" alt="Mol brand styles: the Mol stereochemistry logo, outlined and turquoise Play buttons, and swatches for primary #E0E0E0, secondary #1DE9B6, text #212121, and other colors #F43648, #9013FE, #D500F9 and #2196F3" width="2200" height="854" loading="lazy">
+    </figure>
+    <section class="cs-section cs-section-cont">
+      <p>The other colors in the mix are used to designate different exercises in the dashboard and areas where instructional color is useful.</p>
+      <p>Alongside branding, art direction, and UI design, much of my work with Mol involved designing learning exercises. Collaborating with our lead developer, I co-designed the instructional design of the Functional Groups, Isomers, and R vs S exercises. The challenge was figuring out how to design something fun and interactive, enabling users to retain the maximum amount of information while not overwhelming them.</p>
+      <p>All animations and screens shown from here onward are those I designed and created as detailed mockups using Sketch/After Effects.</p>
+    </section>
+    <figure class="cs-figure cs-mid">
+      <video src="../../assets/mol/Isomers.mp4" poster="../../assets/mol/Isomers_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="Prototype animation: atoms and bonds are dragged onto the canvas to draw an alkane, including hydrogens"></video>
+      <figcaption>Functional Groups exercise prototype</figcaption>
+    </figure>
+    <section class="cs-section cs-section-cont">
+      <p>Chiral Centers asks users to identify all chiral centers in a given molecule. The exercise gets progressively harder as you go along. Functional Groups &amp; Isomers ask users to draw molecules using atoms and bonds. It provides freestyle interaction and the opportunity to be intentional about what you're constructing, while still having the advantage of knowing which pieces to use.</p>
+    </section>
+    <div class="cs-pair">
+      <figure class="cs-figure"><video src="../../assets/mol/R-vs-S.mp4" poster="../../assets/mol/R-vs-S_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="R vs S prototype animation, part 1: assigning priority to the groups around a chiral center"></video></figure>
+      <figure class="cs-figure"><video src="../../assets/mol/R-vs-S_2.mp4" poster="../../assets/mol/R-vs-S_2_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="R vs S prototype animation, part 2: rotating the molecule and choosing R or S"></video></figure>
+      <p class="cs-pair-cap">R vs S exercise prototype</p>
+    </div>
+    <section class="cs-section cs-section-cont">
+      <p>Since the nature of solving some organic chemistry problems requires multiple steps, the R vs S exercise (shown above) uses a step-wise, prompted approach.</p>
+    </section>
+    <figure class="cs-figure cs-wide">
+      <img src="../../assets/mol/Mol_InVision_screens.webp" data-zoom="../../assets/mol/Mol_InVision_screens_full.webp" alt="A grid of fifteen Mol screens on a dark background: the home screen, exercise menu, Chiral Centers levels, tutorials, R vs S controls, the dashboard and the Mol Viewer" width="2200" height="2210" loading="lazy">
+      <figcaption>A collection of screens created using Sketch &amp; InVision.</figcaption>
+    </figure>
+    <section class="cs-section cs-section-cont">
+      <p>With the help of our chemistry consultant, an educator at Drake University, we were able to include some of the toughest organic chemistry problems in our exercises.</p>
+      <p>Another critical component to Mol is the Mol Viewer, an exercise that allows users to pull any molecule from the PubChem database, by searching for its common or <a href="https://en.wikipedia.org/wiki/IUPAC_nomenclature_of_organic_chemistry" target="_blank" rel="noopener">IUPAC name</a>, and interacting with it in 2D or 3D while exploring its properties.</p>
+    </section>
+    <figure class="cs-figure cs-mid">
+      <video src="../../assets/mol/MolViewer.mp4" poster="../../assets/mol/MolViewer_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="Mol Viewer prototype animation: searching for a molecule and switching between 2D and 3D views"></video>
+      <figcaption>Interaction design prototype for the Mol Viewer</figcaption>
+    </figure>
+
+    <!-- ─── Method ─────────────────────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="Method">Method</h2>
+      <p>We developed version 2.0 of Mol with a team of 5 people in an AGILE environment. Everyone attended daily stand-up meetings to discuss bugs, progress, problems, and give a general report of what we were working on. I held design meetings once to twice a week to collect feedback and bounce ideas off the team.</p>
+      <p>For exercise design, I met with our lead developer in-person over the course of several months to hash out a plan of action and discuss/brainstorm UX solutions. I collaborated with the founder of the company to create a flat molecular visualization aesthetic that fit the overall look and feel we were aiming to achieve. We also worked on the interaction design of the molecules. I created animations using After Effects to spec the interaction design of the UI.</p>
+    </section>
+    <div class="cs-pair">
+      <figure class="cs-figure"><video src="../../assets/mol/Home_toExercises.mp4" poster="../../assets/mol/Home_toExercises_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="Animation: from Mol's main screen into the exercises menu"></video><figcaption>Main screen to exercises user flow</figcaption></figure>
+      <figure class="cs-figure"><video src="../../assets/mol/LegendAnimation_ChiralCenters.mp4" poster="../../assets/mol/LegendAnimation_ChiralCenters_poster.webp" autoplay muted loop playsinline preload="metadata" width="1402" height="816" aria-label="Animation: the atom legend opening and a molecule responding in the Chiral Centers exercise"></video><figcaption>Molecular visualization interaction in Chiral Centers</figcaption></figure>
+    </div>
+
+    <!-- ─── Results ─────────────────────────────────────────────────────── -->
+    <section class="cs-section" id="results">
+      <h2 data-toc="Results">Results</h2>
+      <p>Version 1.2 of Mol Chemistry was released in June 2018 with an improved version of Chiral Centers and two new exercises: R vs S, and Stereoisomers.</p>
+      <p>To measure learning outcomes and usability, an assessment was done with two Des Moines Area Community College organic chemistry classes with a total population size of twenty-four. In both assessment sessions, a sequence of pre-test, app demo, post-test, and a follow up survey were used.</p>
+      <p>The first group of students, on average, scored 7.3 points out of a possible 10 when testing their baseline knowledge. After the students had a chance to interact with the Mol Chemistry app, they scored an average of 8.1 points out of 10, a full letter-grade improvement. A similar outcome of 10% improvement, on average, presented in the second group.</p>
+    </section>
+
+    <!-- ─── In retrospect ──────────────────────────────────────────────── -->
+    <section class="cs-section">
+      <h2 data-toc="In retrospect">In Retrospect</h2>
+      <p>One of my biggest passions is using my expertise and creativity to build products that bring others joy and enable them to improve a skill or learn something new. It was extremely rewarding to be part of a small team working on such a unique problem with the potential to really impact students' ability to better conceptualize and learn organic chemistry.</p>
+      <p>Mol was made possible through funding from the NIH. Going forward, I'd like to see more chemistry educators/consultants involved, as well as more ongoing user testing. The students and educators were integral to the successful work we did, and it would be powerful to leverage their knowledge in a greater capacity.</p>
+
+      <p class="cs-fleuron" aria-hidden="true">- ❦ -</p>
+      <a class="back" href="../../#case-studies">← All work</a>
+    </section>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Amy Dixon</div>
+</footer>
+<script src="../../js/field.js?v=8c295f08"></script>
+<script src="../../js/cs-toc.js?v=e346d0d1"></script>
+<script src="../../js/cs-reveal.js?v=622420c0"></script>
+<script src="../../js/cs-zoom.js?v=137b13fe"></script>
+<script>
+(() => { const h = document.querySelector("header.top"), f = () => h.classList.toggle("scrolled", scrollY > 8); f(); addEventListener("scroll", f, { passive: true }); })();
+/* Video: show the poster until clicked, then swap in the player (YouTube's privacy-enhanced one, or Vimeo with do-not-track). */
+document.querySelectorAll('.cs-video').forEach(v => v.querySelector('button').addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = v.dataset.vimeo ? 'https://player.vimeo.com/video/' + v.dataset.vimeo + '?autoplay=1&dnt=1'
+                          : 'https://www.youtube-nocookie.com/embed/' + v.dataset.yt + '?autoplay=1&rel=0';
+  f.title = v.dataset.title || 'Video'; f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+  v.replaceChildren(f);
+}));
+/* Image carousel: arrow buttons, and the left/right arrow keys while the pointer is over it (or it has focus). */
+document.querySelectorAll('.cs-carousel').forEach(c => {
+  const track = c.querySelector('.cs-carousel-track'), slides = [...track.children], count = c.querySelector('.cs-carousel-count');
+  let i = 0;
+  const go = n => { i = (n + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' }); };
+  c.querySelector('.cs-carousel-prev').addEventListener('click', () => go(i - 1));
+  c.querySelector('.cs-carousel-next').addEventListener('click', () => go(i + 1));
+  let over = false; c.addEventListener('pointerenter', () => over = true); c.addEventListener('pointerleave', () => over = false);
+  addEventListener('keydown', e => { if (!(over || c.contains(document.activeElement))) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(i - 1); } else if (e.key === 'ArrowRight') { e.preventDefault(); go(i + 1); } });
+  let t = 0; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+    i = Math.round(track.scrollLeft / track.clientWidth); if (count) count.textContent = `${i + 1} / ${slides.length}`; }, 80); }, { passive: true });
+});
+/* Variable-font swell on the title's emphasis and the hero metrics (same treatment as the landing page tagline). */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const REACH = 170;
+  const targets = [...document.querySelectorAll('.cs-cover h1 em, .cs-cover .metric b')].map(el => {
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    const chars = [];
+    for (const node of [...el.childNodes]) {
+      if (node.nodeType !== 3) continue;
+      const frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.append(part); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden', 'true');
+        for (const c of part) { const sp = document.createElement('span'); sp.className = 'ch'; sp.textContent = c; w.append(sp); chars.push(sp); }
+        frag.append(w);
+      });
+      node.replaceWith(frag);
+    }
+    return { el, chars, on: false, base: el.matches('.metric b') ? 620 : 420 };
+  });
+  if (!targets.length) return;
+  let raf = 0, mx = 0, my = 0;
+  const set = (sp, k, base) => { sp.style.fontVariationSettings = `"wght" ${base + (900 - base) * k | 0}, "SOFT" ${100 * k | 0}, "WONK" ${k > .45 ? 1 : 0}, "opsz" ${144 - 100 * k | 0}`; sp.style.setProperty('--k', k.toFixed(3)); };
+  const update = () => { raf = 0; for (const t of targets) for (const sp of t.chars) { if (!t.on) { sp.style.fontVariationSettings = ''; sp.style.removeProperty('--k'); continue; }
+    const r = sp.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - mx, (r.top + r.height / 2 - my) * 1.6); set(sp, Math.pow(Math.max(0, 1 - d / REACH), 1.5), t.base); } };
+  const track = (x, y) => { mx = x; my = y; let dirty = false;
+    for (const t of targets) { const b = t.el.getBoundingClientRect();
+      const near = mx > b.left - REACH && mx < b.right + REACH && my > b.top - REACH / 2 && my < b.bottom + REACH / 2;
+      if (near || t.on) { t.on = near; dirty = true; } }
+    if (dirty && !raf) raf = requestAnimationFrame(update); };
+  const release = () => { let dirty = false; for (const t of targets) if (t.on) { t.on = false; dirty = true; } if (dirty && !raf) raf = requestAnimationFrame(update); };
+  if (matchMedia('(hover: none)').matches) {
+    // Phones (Amy, 2026-12-09): no touch or hover. Each piece (title phrase, each metric) gets one swell
+    // rolling across its letters when it comes into view, then settles. Once per page view.
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const chars = targets.find(t => t.el === e.target).chars, base = e.target.matches('.metric b') ? 620 : 420;
+      const t0 = performance.now(), DUR = 1400, n = chars.length;
+      const step = now => {
+        // The swell always spans ~3–4 letters (like the landing tagline), however short the word, so
+        // "Map UX" rolls smoothly instead of lighting one letter at a time. It enters and leaves off the ends.
+        const hw = Math.max(.22, 3.7 / Math.max(1, n - 1)), p = Math.min(1, (now - t0) / DUR), c = -hw + p * (1 + 2 * hw);
+        chars.forEach((s, i) => set(s, Math.max(0, 1 - Math.abs(i / Math.max(1, n - 1) - c) / hw) ** 1.5, base));
+        if (p < 1) requestAnimationFrame(step);
+        else chars.forEach(s => { s.style.fontVariationSettings = ''; s.style.removeProperty('--k'); });
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .9 });
+    targets.forEach(t => io.observe(t.el));
+  } else {
+    addEventListener('pointermove', e => { if (e.pointerType !== 'touch') track(e.clientX, e.clientY); }, { passive: true });
+  }
+})();
+/* Hero video: hold on the poster frame for visitors who prefer reduced motion. */
+(() => { const v = document.querySelector('video.cs-cover-img'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); } })();
+/* Pixel hand cursor: show the pressed frame while the mouse button is down. */
+(() => { const r = document.documentElement;
+  addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') r.classList.add('hand-down'); });
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => r.classList.remove('hand-down')));
+})();
+</script>
+</body>
+</html>

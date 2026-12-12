@@ -325,11 +325,11 @@
 
   /* Amy's pixel hand: the pointer over anything clickable. While the mouse button is down
      (html.hand-down, set in the page script) it swaps to a squashed frame: the hand pushes down. */
-  a, button, summary, [role="button"], .card-btn, .cs-cover.can-reveal {
+  a, button, summary, [role="button"], .card-btn, .cs-cover.can-reveal, img[data-zoom] {
     cursor: url("../assets/cursor-hand.png") 7 1, pointer;
     cursor: image-set(url("../assets/cursor-hand.png") 1x, url("../assets/cursor-hand@2x.png") 2x) 7 1, pointer;
   }
-  .hand-down a, .hand-down button, .hand-down summary, .hand-down [role="button"], .hand-down .card-btn, .hand-down .cs-cover.can-reveal {
+  .hand-down a, .hand-down button, .hand-down summary, .hand-down [role="button"], .hand-down .card-btn, .hand-down .cs-cover.can-reveal, .hand-down img[data-zoom] {
     cursor: url("../assets/cursor-hand-press.png") 7 1, pointer;
     cursor: image-set(url("../assets/cursor-hand-press.png") 1x, url("../assets/cursor-hand-press@2x.png") 2x) 7 1, pointer;
   }
@@ -734,3 +734,28 @@
   .cs .cs-section > .cs-figure.cs-lead { width: min(1000px, calc(100vw - 56px)); max-width: none; margin: 0 0 48px 50%; transform: translateX(-50%); }
   .cs-figure.cs-lead video { display: block; width: 100%; height: auto; border-radius: 12px; }
   @media (max-width: 860px) { .cs .cs-section > .cs-figure.cs-lead { width: calc(100vw - 40px); margin-bottom: 36px; } }
+
+/* ─── Mol (2026-12-12) ─── A section that continues the one above it after a figure (no heading of its own). */
+  .cs .cs-section.cs-section-cont { margin-top: 40px; }
+  .cs-pair .cs-figure figcaption { margin-top: 10px; }
+  /* Goals as sharp-edged lavender panels with dark text, the "Goal:" label above in lavender, so each answer stands apart from its need (Amy, Mol). */
+  .cs-section .cs-goals-pop .cs-need p.cs-goal-k { margin: 16px 0 6px; }
+  .cs-section .cs-goals-pop .cs-need p.cs-goal-k + p { margin: 0; padding: 12px 16px; background: color-mix(in srgb, var(--link) 90%, transparent); color: #0e0b1f; border-radius: 0; font-weight: 500; }
+  .cs-goals-pop .cs-goal-k + p a { color: #0e0b1f; text-decoration-color: rgba(14, 11, 31, .5); }
+  .cs-goals-pop .cs-goal-k + p a:hover { color: var(--link-hover); text-decoration-color: currentColor; }
+
+/* ─── Click-to-enlarge (js/cs-zoom.js) ─── */
+  img[data-zoom] { transition: opacity .2s ease; }   /* cursor: the pixel hand (see the hand rule above) */
+  img[data-zoom]:hover { opacity: .92; }
+  img[data-zoom]:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+  html.zoom-open { overflow: hidden; }
+  .cs-zoom { padding: 0; margin: 0; border: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; color: var(--ink); }
+  .cs-zoom::backdrop { background: rgba(4, 4, 8, .9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .cs-zoom-scroll { height: 100%; overflow: auto; padding: 56px 2vw 40px; box-sizing: border-box; cursor: zoom-out; }
+  .cs-zoom-scroll img { display: block; width: min(96vw, 1800px); height: auto; margin: 0 auto; cursor: default; border-radius: 6px; }
+  .cs-zoom-close { position: fixed; top: 14px; right: 18px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #121218; color: var(--ink); font-size: 18px; line-height: 1; }
+  .cs-zoom-close:hover { border-color: var(--link); color: var(--link); }
+  .cs-zoom-close:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .cs-zoom[open] { animation: cs-zoom-in .22s ease; }
+  @keyframes cs-zoom-in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .cs-zoom[open] { animation: none; } }
