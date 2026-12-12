@@ -325,11 +325,11 @@
 
   /* Amy's pixel hand: the pointer over anything clickable. While the mouse button is down
      (html.hand-down, set in the page script) it swaps to a squashed frame: the hand pushes down. */
-  a, button, summary, [role="button"], .card-btn {
+  a, button, summary, [role="button"], .card-btn, .cs-cover.can-reveal {
     cursor: url("../assets/cursor-hand.png") 7 1, pointer;
     cursor: image-set(url("../assets/cursor-hand.png") 1x, url("../assets/cursor-hand@2x.png") 2x) 7 1, pointer;
   }
-  .hand-down a, .hand-down button, .hand-down summary, .hand-down [role="button"], .hand-down .card-btn {
+  .hand-down a, .hand-down button, .hand-down summary, .hand-down [role="button"], .hand-down .card-btn, .hand-down .cs-cover.can-reveal {
     cursor: url("../assets/cursor-hand-press.png") 7 1, pointer;
     cursor: image-set(url("../assets/cursor-hand-press.png") 1x, url("../assets/cursor-hand-press@2x.png") 2x) 7 1, pointer;
   }
@@ -704,3 +704,33 @@
     .cs-pair, .cs-needs { grid-template-columns: minmax(0, 1fr); }
     .cs-carousel-prev, .cs-carousel-next { width: 36px; height: 36px; font-size: 15px; }
   }
+
+/* ─── Road to Recovery (2026-12-11) ─────────────────────────────────────── */
+  /* Bulleted lists inside the two side-by-side cards (WordPress used "·" bullets). */
+  .cs-section .cs-dots { margin: 0; padding: 0; list-style: none; }
+  .cs-section .cs-dots li { position: relative; padding-left: 16px; font-size: 15.5px; line-height: 1.6; margin: 0 0 6px; }
+  .cs-section .cs-dots li::before { content: "·"; position: absolute; left: 2px; color: var(--muted); font-weight: 600; }
+  .cs-hl { color: var(--link); font-weight: 600; }
+  /* Screenshots that open the live site: lift + lavender frame on hover, like the case-study cards. */
+  .cs-shot { display: block; border-radius: 10px; outline: 2px solid transparent; outline-offset: 4px; transition: transform .25s ease, outline-color .25s ease; }
+  .cs-shot img { display: block; border-radius: 10px; }
+  .cs-shot:hover, .cs-shot:focus-visible { transform: translateY(-3px); outline-color: var(--link); }
+  @media (prefers-reduced-motion: reduce) { .cs-shot, .cs-shot:hover { transition: none; transform: none; } }
+  .cs-section .cs-need > p.cs-goal-k:first-child { margin-top: 0; }
+  /* Paired screenshots share one shape so each row lines up (wider shots lose a sliver at the sides). */
+  .cs-pair .cs-shot img { width: 100%; aspect-ratio: 1728 / 910; object-fit: cover; object-position: center top; }
+
+/* ─── Hero reveal (Amy, 2026-12-11): js/cs-reveal.js sets --reveal (0 → 1) when the hero is clicked;
+   the overlays fade and the image regains full colour while the text blows away like sand. ─── */
+  .cs-cover { --reveal: 0; }
+  .cs-cover::after { opacity: calc(1 - var(--reveal)); }
+  .cs-cover-inner::before { opacity: calc(1 - var(--reveal)); }
+  .cs-cover-img { filter: saturate(calc(.8 + .2 * var(--reveal))) contrast(calc(1.08 - .08 * var(--reveal))) brightness(calc(.9 + .1 * var(--reveal))); }
+  .cs-cover.is-revealed .cs-cover-inner { pointer-events: none; }
+  /* Cards one above the other instead of side by side (Road to Recovery's same/new lists). */
+  .cs-needs.cs-needs-stack { grid-template-columns: minmax(0, 1fr); }
+  /* A wide figure that opens a section (above its heading): breaks out of the 720px text column to the
+     1000px visual width, centred on the page. */
+  .cs .cs-section > .cs-figure.cs-lead { width: min(1000px, calc(100vw - 56px)); max-width: none; margin: 0 0 48px 50%; transform: translateX(-50%); }
+  .cs-figure.cs-lead video { display: block; width: 100%; height: auto; border-radius: 12px; }
+  @media (max-width: 860px) { .cs .cs-section > .cs-figure.cs-lead { width: calc(100vw - 40px); margin-bottom: 36px; } }
