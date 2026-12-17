@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Gloock&family=Silkscreen&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/site.css?v=b70a0e82">
+<link rel="stylesheet" href="../../css/site.css?v=118e811c">
+<script src="../../js/ghost.js?v=663ccdb6"></script>
 </head>
 <body class="article cs">
 <a class="skip" href="#main">Skip to main content</a>
@@ -45,7 +46,7 @@
       </div>
     </div>
     <div class="cs-intro">
-      <p class="cs-lede">This project focused on design craft and scalable documentation. I expanded the component library, created a coherent IA structure, and wrote async handoff specs that enabled the development team to build the updated map to spec in one round in 2024, and content authors to scale the updated website post-launch in 2023 without design bottlenecks. Below are direct links to the foundational documentation I built and maintain:</p>
+      <p class="cs-lede">This project focused on design, craft, and scalable documentation. I designed the global and metro map experience, expanded the component library, created a coherent IA structure, and wrote async handoff specs that enabled the development team to build the updated map to spec in one go in 2024. It also enabled content authors to scale the updated site post-launch in 2023 with very few design bottlenecks. Click the links provided to the documentation I built and maintain to see what's behind the final product.</p>
       <div class="cs-intro-side">
         <ul class="cs-docs">
           <li><a href="../../assets/dlr/Metro-Map_-Cluster-Linked-List-interaction.pdf" target="_blank" rel="noopener"><span class="cs-doc-name">Metro Map Documentation (PDF) ↗</span><span class="cs-doc-what">IA, IxD rules, AC, and dev specs</span></a></li>
@@ -60,7 +61,7 @@
     <section class="cs-section">
       <p class="live-label"><span class="live-dot" aria-hidden="true"></span>Live on digitalrealty.com</p>
       <h2 data-toc="Just launched">Just Launched – Global Map 3.0 (December 2026)</h2>
-      <p>In early December of 2026, we launched an update of this update with the help of Claude Code. The updated map version 3.0 sets the stage for even faster exploration and navigation across global data center markets.</p>
+      <p>In early December of 2026, we launched an update of this update. Version 3 sets the stage for even faster exploration across global data center markets.</p>
     </section>
     <figure class="cs-figure cs-wide">
       <video src="../../assets/DLR_GlobalMap_Update.mp4" poster="../../assets/DLR_GlobalMap_Update_poster.jpg" aria-label="Screen recording of Global Map 3.0 on digitalrealty.com" autoplay muted loop playsinline preload="metadata" width="1920" height="902"></video>
@@ -74,7 +75,7 @@
       <h2 data-toc="Overview">Overview</h2>
       <p>Digital Realty's website serves over a million unique visitors annually, many of whom are prospective customers evaluating where to colocate critical infrastructure.</p>
       <p>The global and metro map experience is one of the highest-traffic paths on the site. Before our redesign, there was no clear path from region to metro to facility, nor was there a visual distinction between facilities within the same building. The site elements were limited in their interactivity, and the path felt dead.</p>
-      <p>There was a longstanding problem no one was taking on which was overlapping facilities living inside the same building, the same data in the backend, shown as overlapped nonsense on the map. No one wanted to touch it. I chose this initiative independent of any product demands upstream and executed the end-to-end improvement using novel interaction patterns and linked components in a way that amplified meaning across them.</p>
+      <p>There was a longstanding problem no one was taking on which was facilities living inside the same building, the same data in the backend, shown as overlapped nonsense on the map. No one wanted to touch it. I chose this initiative independent of any product demands upstream and executed the end-to-end improvement using novel interaction patterns and linked components in a way that amplified meaning across them.</p>
       <p><strong>Bottom line:</strong> The experience wasn't supporting the sales funnel the way it needed to. I led the redesign of the entire Global and Metro map experiences, end-to-end from discovery to launch and beyond. The result? Form conversion rates in the locations experience jumped 333%, PDF download conversion rates increased up to 456%, and we created a design pattern good enough to be copied nearly verbatim by competitors. This project taught me how to inspire a team to deliver at maximum efficiency while enjoying the process.</p>
       <p><a class="cs-jump" href="#results">Jump to results ↓</a></p>
     </section>
@@ -106,7 +107,7 @@
       <p>I researched Hotjar session recordings to observe how users were interacting with the maps in real time. What I saw confirmed and expanded on the problems I'd identified through my own experience in navigating them: Many users were zooming in and out in frustration, navigating back and forth quickly between the Global map and previous pages, eventually abandoning the Global map without moving ahead to metro or facility pages.</p>
       <p>During a recorded Northern Virginia session on desktop, a user landed on the Metro map and there encountered several facilities overlapping. To distinguish between facilities and note their exact locations, the user needed to repeatedly zoom in and out. They then hovered over the facility list, but navigated away from it quickly — likely because the list had no interaction whatsoever. Nothing happened on hover. The list and the map were two separate, unlinked elements on the same page.</p>
       <p>Northern Virginia is one of Digital Realty's densest metros with 15+ facilities in close proximity. If the experience broke down there, it was breaking down everywhere that had facility density.</p>
-      <p>I also pulled device analytics to understand the audience. The data showed a roughly even split between mobile and desktop: 52.1% mobile, 44.6% desktop, and 3.3% tablet. This meant that any solution had to work equally well across devices — hover-based interactions for desktop users and tap-based interactions for the mobile majority. A desktop-only solution would fail more than half the audience, and at this point in development most of the website had been developed with priority given to desktop users.</p>
+      <p>I also pulled device analytics to understand the audience. The data showed a roughly even split between mobile and desktop: 52.1% mobile, 44.6% desktop, and 3.3% tablet. This meant that any solution had to work equally well across devices — hover-based interactions for desktop users and tap-based interactions for the mobile majority. A desktop-only solution would fail many mobile users, because at this point most of the website had been developed with priority given to a desktop experience.</p>
       <div class="cs-split" aria-label="Device split">
         <div><b>52.1%</b><span>mobile</span></div>
         <div><b>44.6%</b><span>desktop</span></div>
@@ -123,20 +124,20 @@
       <p class="cs-phase">Phase 1</p>
       <h2 data-toc="Phase 1: Global map">Defining Success: Global Map Redesign</h2>
       <p>Before moving into design, I articulated what the redesigned experience needed to achieve: Product outcomes tied to business goals.</p>
-      <p>The map experience should mirror the actual decision-making journey of a data center buyer: region → metro → facility. Every interaction should provide immediate visual feedback that confirms where the user is and where they can go next. On mobile, the experience should work within the constraints of a small screen without trapping people. I determined that the list and the map should function as a single linked system, not two adjacent but unrelated components.</p>
-      <p><strong>The target metric:</strong> Conversion rates. Were users who engaged with the map actually reaching facility pages and taking meaningful action, like filling out a contact form or downloading a spec sheet? If the redesign was successful, I expected to see conversion rates climb even if raw traffic didn't.</p>
+      <p>The map experience should mirror the actual decision-making journey of a buyer: region → metro → facility, with facility placement being decided as a joint effort with the Digital Realty sales team. Every interaction should provide immediate visual feedback that confirms where the user is and where they can go next. On mobile, the experience should work within the constraints of a small screen without trapping people. I determined that the list and the map should function as a single linked system, not two adjacent but unrelated components.</p>
+      <p><strong>The target metric:</strong> Conversion rates. Were users who engaged with the map actually reaching metro and facility pages and taking meaningful action, such as filling out a form or downloading spec sheets? If the redesign was successful, I expected to see conversion rates climb even if raw traffic didn't.</p>
 
       <h3>The Global Map Solution</h3>
       <p class="cs-site"><a href="https://www.digitalrealty.com/data-centers" target="_blank" rel="noopener">www.digitalrealty.com/data-centers ↗</a></p>
-      <p>I designed a layered zoom hierarchy with global access at each level, threading everything through a deliberate sequence with quick nav buttons automatically panning between continents/countries. For example, clicking into the Americas presents a choice between North America and South America; Each choice lands to show all of the metros in that continent or country, preventing information overload.</p>
+      <p>I designed a layered zoom hierarchy with easy global access from anywhere, threading everything through a deliberate sequence with quick nav buttons automatically panning between continents/countries. For example, clicking into the Americas presents a choice between North America and South America; Each choice lands to show all of the metros in that continent or country, preventing cognitive overload.</p>
     </section>
     <figure class="cs-figure cs-wide">
       <video src="../../assets/dlr/GlobalMap_FigmaPrototype_narrow.mp4" aria-label="Figma prototype of the Global Map zooming from region to continent to metro" autoplay muted loop playsinline preload="metadata" width="800" height="446"></video>
       <figcaption>A prototype simulation of the Global Map design developed in Figma</figcaption>
     </figure>
     <section class="cs-section">
-      <p>The animations were important. Easing in and out of each zoom level helps users maintain spatial orientation —they always know where they are in relation to the whole. Without those transitions, jumping between zoom levels would feel disorienting, especially for users who aren't already familiar with Digital Realty's global footprint. Plus, animation makes it snappy and fun.</p>
-      <p>The most critical design component here was the metro popup. Hovering over a metro marker on desktop (or tapping once on mobile) now surfaces a card with the metro name, a brief description, the number of data centers in that metro, potential cloud on-ramps via a filter, and a clear call to action: "View [X] Data Centres →". This was the missing link in the funnel. Before this redesign, there was no mechanism to get from the global map to a metro page. Now there's an explicit, prompted transition that guides users to exactly where they need to go, giving them information about available cloud onramps if they so choose.</p>
+      <p>The animations were important in that easing in and out of each zoom level helps visitors maintain spatial orientation — they always know where they are in relation to the whole. Without these transitions, jumping between zoom levels feels disorienting, especially for people who aren't already familiar with Digital Realty's global footprint. Plus, animation makes it snappy and fun.</p>
+      <p>A critical design component is the metro popup. Hovering over a metro marker on desktop (or tapping once on mobile) now surfaces a card with the metro name, a brief description, the number of data centers in that metro, potential cloud on-ramps via a filter, and a clear call to action: "View [X] Data Centres →". This was the missing link in the funnel. Before this redesign, there was no mechanism to get from the global map to a metro page. Now there's an explicit, prompted transition that guides users to exactly where they need to go, giving them information about available cloud onramps if they so choose.</p>
 
       <h3>Design details that matter</h3>
       <p>Each metro marker now displays a two to three-letter code (CHI for Chicago, DAL for Dallas, NV for Northern Virginia) instead of raw facility counts. This made the map scannable at a glance — users could identify metros by name rather than trying to decode what a number on a dot meant.</p>

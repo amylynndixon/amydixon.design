@@ -77,6 +77,7 @@
   .mark-role { font-size: 19px; color: var(--ink); letter-spacing: 0; }
   .mark:hover .mark-role { color: var(--link); }
   .mark-role::before { content: "—"; margin-right: 10px; }
+  .ghost .mark-name, .ghost .mark-role::before { display: none; }  /* ghost mode: js/ghost.js */
   @media (max-width: 900px) { .mark { flex-direction: column; gap: 2px; } .mark-role { font-size: 15px; } .mark-role::before { display: none; } }
   nav a { margin-left: 26px; font-size: 15px; text-decoration: none; color: var(--ink); }
   nav a:hover { color: var(--link); }   /* top nav: white, lavender on hover (matches the name) */
