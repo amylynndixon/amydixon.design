@@ -786,3 +786,6 @@
   }
   /* A shorter crop of a lead image (Krikey's hero art): trims the empty purple above and below. */
   .cs-figure.cs-lead-short img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 62%; border-radius: 0; }
+
+/* Centered caption (Amy, 2026-12-18: DLR closing video) */
+.cs-figure figcaption.cs-cap-center { text-align: center; }
