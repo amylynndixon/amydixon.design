@@ -57,8 +57,8 @@ function init() {
 
   // ─── Guppies ───────────────────────────────────────────────────────────────
   const defs = [
-    { name: 'Platinum', fish: makeFish({ bodyColor: 0xf2f6fa, tailColor: 0x6bd5e3, gillColor: 0x150d08 }), speed: 0.32, waveFreq: 0.72, waveAmp: 0.14, wavePhase: 0 },
-    { name: 'Charcoal', fish: makeFish({ bodyColor: 0x3a3f48, tailColor: 0xd44a2c, gillColor: 0x8a6f50 }), speed: 0.38, waveFreq: 0.80, waveAmp: 0.15, wavePhase: Math.PI },
+    { name: 'Ecco', fish: makeFish({ bodyColor: 0xf2f6fa, tailColor: 0x6bd5e3, gillColor: 0x150d08 }), speed: 0.32, waveFreq: 0.72, waveAmp: 0.14, wavePhase: 0 },
+    { name: 'Bobshoe', fish: makeFish({ bodyColor: 0x3a3f48, tailColor: 0xd44a2c, gillColor: 0x8a6f50 }), speed: 0.38, waveFreq: 0.80, waveAmp: 0.15, wavePhase: Math.PI },
   ];
   const swimmers = defs.map(def => {
     const s = new THREE.Group();
@@ -175,7 +175,7 @@ function init() {
   // 64px above the hero's top (where the canvas used to start), and the camera scrolls with
   // the page. So food and bubbles stay put on the page, and the fish can leave the hero.
   // Past the hero, on windows with side margins wide enough, the fish follow the reader:
-  // Platinum down the left margin, Charcoal down the right.
+  // Ecco down the left margin, Bobshoe down the right.
   let following = false, escortOK = false, gutter = 0, escortScale = .8;
   const origin = () => ({ left: 0, top: hero.getBoundingClientRect().top - 64 });
   function updateCamera() {
@@ -251,10 +251,10 @@ function init() {
     const w = toWorld(ev);
     return w.x > box.x0 - .2 && w.x < box.x1 + .6 && w.y < box.top + .3 && w.y > box.floor;
   }
-  hero.addEventListener('pointermove', ev => hero.classList.toggle('can-feed', inWater(ev)), { passive: true });
+  hero.addEventListener('pointermove', ev => hero.classList.toggle('can-feed', inWater(ev) && fishAt(ev) < 0), { passive: true });
   hero.addEventListener('pointerleave', () => hero.classList.remove('can-feed'));
   hero.addEventListener('click', ev => {
-    if (!inWater(ev)) return;
+    if (!inWater(ev) || fishAt(ev) >= 0) return;   // a click on a fish opens the chat instead (js/fish-chat.js)
     const w = toWorld(ev), pinch = 4 + (Math.random() * 3 | 0);
     for (let i = 0; i < pinch; i++) {
       const m = new THREE.Mesh(makeFlakeGeometry(), flakeMats[Math.random() * flakeMats.length | 0]);
@@ -278,9 +278,12 @@ function init() {
   // ─── Swimming ──────────────────────────────────────────────────────────────
   const _goal = new THREE.Vector3(), _v = new THREE.Vector3(), _ax = new THREE.Vector3(), _q = new THREE.Quaternion(), _look = new THREE.Vector3(), _mouth = new THREE.Vector3();
   function pickTarget(s) {
-    const d = s.userData, goRight = s.position.x < (box.x0 + box.x1) / 2;
+    const d = s.userData;
+    // While the other fish is chatting, this one keeps to the far side of the tank, away from the chat window.
+    const away = chatFish >= 0 && swimmers[chatFish] !== s;
+    const goRight = away ? false : s.position.x < (box.x0 + box.x1) / 2;
     d.target = new THREE.Vector3(
-      THREE.MathUtils.lerp(box.x0, box.x1, goRight ? .65 + Math.random() * .3 : .05 + Math.random() * .3),
+      THREE.MathUtils.lerp(box.x0, box.x1, goRight ? .65 + Math.random() * .3 : .05 + Math.random() * (away ? .2 : .3)),
       THREE.MathUtils.lerp(box.y0, box.y1, .1 + Math.random() * .8),
       (Math.random() - .5) * 2 * box.z);
   }
@@ -300,7 +303,7 @@ function init() {
   const surfaceY = () => -((airEl ? airEl.getBoundingClientRect().bottom : 0) + 3 - origin().top) / PX;
   function wantsAir(s, t, food) {
     const d = s.userData;
-    if (guide >= 0) return d.air = false;
+    if (guide >= 0 || chatFish >= 0 || bottomed) return d.air = false;
     if (d.nextAir === undefined) d.nextAir = t + 20 + Math.random() * 30 + swimmers.indexOf(s) * 25;
     if (d.air) {
       if (t > d.airStart + 16) { d.air = false; d.nextAir = t + 30; }   // gave up (e.g. scrolled away)
@@ -367,9 +370,27 @@ function init() {
   function step(s, t, dt) {
     const d = s.userData;
     if (d.jump) { stepJump(s, t, dt); return; }
-    const food = following ? null : nearestPellet(s);
+    const chatting = chatFish === swimmers.indexOf(s) && chatRect;
+    const atBottom = bottomed && !chatting && !(guide === swimmers.indexOf(s) && ptr);
+    const food = following || chatting || atBottom ? null : nearestPellet(s);
     let goal, rush = 0;
-    if (guide === swimmers.indexOf(s) && ptr) {
+    if (chatting) {
+      // Chat: swim over the open chat window, wandering back and forth across its top edge.
+      const r = chatRect(), o = origin().top;
+      if (!d.cf || t > d.retargetAt) {
+        d.cf = [Math.random(), Math.random(), (Math.random() - .5) * .6];
+        d.retargetAt = t + 2.5 + Math.random() * 3;
+      }
+      const gx = r.left + 80 + d.cf[0] * Math.max(0, r.width - 160);
+      const gy = r.top - 26 + d.cf[1] * 64;                              // straddles the panel's top edge
+      goal = _goal.set(gx / PX, -(gy - o) / PX, d.cf[2]);
+      d.far = s.position.distanceTo(goal);
+      if (d.far < .25) d.retargetAt = 0;
+      rush = THREE.MathUtils.clamp((d.far - .4) / 2, 0, 1);
+      d.home = false;
+      if (s.position.y > camera.top + 1.2) s.position.set(goal.x, camera.top + .8, 0);              // way off screen: enter from the edge
+      else if (s.position.y < camera.bottom - 1.2) s.position.set(goal.x, camera.bottom - .8, 0);
+    } else if (guide === swimmers.indexOf(s) && ptr) {
       // Case-study hover: circle the cursor over the card (an ellipse, a bit wider than tall).
       d.orb = (d.orb || 0) + dt * 1.4;
       const R = 1.15 * s.scale.x, cx = ptr.x / PX, cy = -(ptr.y - origin().top) / PX;
@@ -383,6 +404,65 @@ function init() {
         const other = 1 - guide;
         setTimeout(() => { if (guide >= 0) say(other, 'click! click!', 2400); }, 1100);
       }
+    } else if (atBottom) {
+      // Bottom of the tank: a shared spot sweeps slowly from side to side along the kelp; the lead fish
+      // follows it and the other trails a little behind and below, so they swim as a pair.
+      const kr = kelp.getBoundingClientRect(), o = origin().top;
+      const lead = swimmers.indexOf(s) === 0, k = lead ? 0 : 1;
+      if (bottomSide === 0 || (lead && t > bottomTurnAt)) {          // pick a new end of the tank now and then
+        bottomSide = bottomSide === 1 ? -1 : 1; bottomTurnAt = t + 7 + Math.random() * 5;
+      }
+      const margin = Math.min(160, W * .12);
+      // The follower turns around on its own schedule: a moment after the leader, never at the same instant.
+      if (lead) d.bSide = bottomSide;
+      else {
+        if (d.bSideWant !== bottomSide) { d.bSideWant = bottomSide; d.bSideAt = t + .6 + Math.random() * 1.9; }
+        if (d.bSide === undefined || t > d.bSideAt) d.bSide = d.bSideWant;
+      }
+      const side = d.bSide || bottomSide;
+      // With the chat open, the fish not chatting keeps its kelp swim clear of the chat window.
+      const rightEnd = chatFish >= 0 && chatRect ? Math.max(margin + 200, chatRect().left - 140) : W - margin * (lead ? 1 : .6);
+      const ex = side > 0 ? rightEnd : margin * (lead ? 1 : .6);   // the end this fish is heading for
+      const bandTop = Math.max(kr.top, 90), bandBot = Math.min(kr.bottom, H) - 30;
+      const gy = bandTop + (bandBot - bandTop) * (.45 + .12 * Math.sin(t * .6)) + k * 34;
+      const trail = k * (110 + 70 * Math.sin(t * .37)) * -side;        // the follower hangs back by a changing distance
+      goal = _goal.set((ex + trail) / PX, -(gy - o) / PX, (lead ? .3 : -.3));
+      // Now and then (every minute or two) one chases the other for a few seconds: the chased fish darts
+      // about along the kelp and the chaser dashes after it.
+      if (!chase && t > nextChaseAt) {
+        if (nextChaseAt) { const c = Math.random() < .5 ? 0 : 1; chase = { by: c, of: 1 - c, until: t + 4 + Math.random() * 3, dart: null, dartAt: 0 }; }
+        nextChaseAt = t + 60 + Math.random() * 60;
+      }
+      if (chase && t > chase.until) chase = null;
+      const me = swimmers.indexOf(s);
+      if (chase && me === chase.of) {
+        if (!chase.dart || t > chase.dartAt) {
+          chase.dart = [margin + Math.random() * (W - 2 * margin), bandTop + (bandBot - bandTop) * (.2 + Math.random() * .6)];
+          chase.dartAt = t + .7 + Math.random() * .6;
+        }
+        goal = _goal.set(chase.dart[0] / PX, -(chase.dart[1] - o) / PX, (Math.random() - .5) * .5);
+      } else if (chase && me === chase.by) {
+        goal = _goal.copy(swimmers[chase.of].position);
+      }
+      // Hovering: each fish, on its own random schedule, now and then stops and just hangs in the water for a
+      // few seconds, like fish do. Gaps and hover lengths are drawn from small stored sets, so the timing varies.
+      if (d.nextHoverAt === undefined) d.nextHoverAt = t + pick(HOVER_GAPS) * (.5 + Math.random() * .5);
+      if (chase) d.hoverUntil = 0;
+      else if (!d.hoverUntil && t > d.nextHoverAt) {
+        d.hoverUntil = t + pick(HOVER_LENGTHS);
+        d.hoverAt = s.position.clone().addScaledVector(d.dir, .35);
+        d.nextHoverAt = d.hoverUntil + pick(HOVER_GAPS);
+      }
+      if (d.hoverUntil && t > d.hoverUntil) d.hoverUntil = 0;
+      d.hovering = !!d.hoverUntil;
+      if (d.hovering) { goal = _goal.copy(d.hoverAt); rush = 0; }
+      d.far = s.position.distanceTo(goal);
+      if (lead && !chase && !d.hovering && d.far < .6) bottomTurnAt = 0;   // reached the end: turn around
+      if (!d.hovering) rush = chase && (me === chase.by || me === chase.of) ? (me === chase.by ? 1 : .8) : THREE.MathUtils.clamp((d.far - 1) / 5, 0, .35);
+      d.home = false;
+      const lag = H / PX + 1.5;                                          // far above (fast scroll): enter from the top edge
+      if (s.position.y > camera.top + lag) s.position.set(goal.x, camera.top + 1.6, 0);
+      else if (s.position.y < camera.bottom - lag) s.position.set(goal.x, camera.bottom - 1.6, 0);
     } else if (wantsAir(s, t, food)) {
       // Head for the surface just ahead of where it is, rising steeply.
       const side = d.dir.x >= 0 ? 1 : -1;
@@ -393,7 +473,7 @@ function init() {
     } else if (following) {
       // Escort: wander a patch of the side margin that rides along with the viewport, so as the
       // page scrolls the fish swim after it (fast when far behind, lazily once caught up).
-      const right = swimmers.indexOf(s) === 1;
+      const right = swimmers.indexOf(s) === 1 && chatFish < 0;          // with the chat open (bottom right), both escort on the left
       const cx = (right ? W - gutter / 2 : gutter / 2) / PX, rx = Math.max(0, gutter / 2 - 75 * escortScale) / PX;
       const ay = camera.top - H * (right ? .6 : .36) / PX, ry = Math.min(1.1, H * .14 / PX);
       if (!d.ef || t > d.retargetAt) { d.ef = [Math.random() * 2 - 1, Math.random() * 2 - 1, (Math.random() - .5) * .8]; d.retargetAt = t + 3 + Math.random() * 4; }
@@ -440,10 +520,13 @@ function init() {
       if (h < 1e-3) d.dir.x = 1; else { d.dir.x *= k / h; d.dir.z *= k / h; }
       d.dir.y = Math.sign(d.dir.y) * tilt; d.dir.normalize();
     }
-    const isGuide = guide === swimmers.indexOf(s);
+    const isGuide = guide === swimmers.indexOf(s) || chatting;
     const catchUp = d.air ? 0 : isGuide ? Math.min(8, Math.max(0, (d.far || 0) - 1) * 1.3)      // hover guide still comes when called
       : (following || (!d.home && !food)) ? Math.min(.9, Math.max(0, (d.far || 0) - 1) * .35) : 0;   // otherwise: a leisurely ~1.2 units/s at most
-    d.cur += (d.speed * (1 + d.hunger * 2.6) + catchUp - d.cur) * Math.min(1, dt * 2);
+    // At the bottom their pace drifts up and down out of step with each other, so the lead keeps changing.
+    if (!atBottom) d.hovering = false;
+    const pace = !atBottom ? 1 : d.hovering ? .06 : 1 + .3 * Math.sin(t * .31 + swimmers.indexOf(s) * Math.PI);
+    d.cur += (d.speed * pace * (1 + d.hunger * 2.6) + catchUp - d.cur) * Math.min(1, dt * 2);
     s.position.addScaledVector(d.dir, d.cur * dt);
     s.position.y += Math.sin(t * .4 + d.yPhase) * .04 * dt;
     s.position.z = THREE.MathUtils.clamp(s.position.z, -box.z, box.z);
@@ -452,7 +535,7 @@ function init() {
       s.position.y = THREE.MathUtils.clamp(s.position.y, reachFloor(), box.top);
       s.position.x = THREE.MathUtils.clamp(s.position.x, box.x0 - .3, box.x1 + .3);
     }
-    s.scale.setScalar(THREE.MathUtils.lerp(s.scale.x, following ? Math.min(fishScale, escortScale) : fishScale, Math.min(1, dt * 1.5)));
+    s.scale.setScalar(THREE.MathUtils.lerp(s.scale.x, chatting ? Math.min(fishScale, 1.05) : atBottom ? Math.min(fishScale, 1) : following ? Math.min(fishScale, escortScale) : fishScale, Math.min(1, dt * 1.5)));
     _look.copy(s.position).add(d.dir); s.lookAt(_look);
     const heading = Math.atan2(d.dir.z, d.dir.x);
     let dh = heading - d.lastHeading; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
@@ -460,7 +543,7 @@ function init() {
     d.roll += (THREE.MathUtils.clamp(-dh / Math.max(dt, 1e-6) * .18, -.4, .4) - d.roll) * Math.min(1, dt * 3);
     s.rotateZ(d.roll);
     // Tail works harder in a dash (amplitude only; changing frequency would jump the wave's phase).
-    applyBodyWave(s.children[0], t + d.wavePhase, d.waveFreq, d.waveAmp * (1 + d.hunger * .5));
+    applyBodyWave(s.children[0], t + d.wavePhase, d.waveFreq, d.waveAmp * (1 + d.hunger * .5) * (d.hovering ? .45 : 1));   // gentle fin work while hovering
     if (d.nextBubble === undefined) d.nextBubble = t + 2 + Math.random() * 5;
     if (t > d.nextBubble) { exhale(s, 1 + (Math.random() * 3 | 0)); d.nextBubble = t + 4 + Math.random() * 7; }
     if (food) {
@@ -544,6 +627,7 @@ function init() {
   }
   let exchange = 0;
   function chatter(tries = 0) {
+    if (chatFish >= 0) { setTimeout(() => chatter(tries), 8000); return; }   // no small talk while someone's chatting with them
     const [[a, first], [b, reply]] = CHATTER[exchange % CHATTER.length];
     if (!say(a, first)) {                    // speaker off screen: try again shortly
       setTimeout(() => chatter(tries + 1), tries < 10 ? 4000 : 60000); return;
@@ -563,7 +647,7 @@ function init() {
     if (!card || card === guideCard || e.pointerType === 'touch' || !enabled || reduced.matches) return;
     if (guideCard === null && performance.now() - guideEndAt < 600) { guideCard = card; return; }   // brief exit/re-enter: keep quiet
     guideCard = card;
-    if (guide < 0) { guide = Math.random() < .5 ? 0 : 1; guideAt = performance.now() / 1000; guideSaid = false; swimmers[guide].userData.orb = Math.random() * 6.28; }
+    if (guide < 0) { guide = chatFish >= 0 ? 1 - chatFish : Math.random() < .5 ? 0 : 1; guideAt = performance.now() / 1000; guideSaid = false; swimmers[guide].userData.orb = Math.random() * 6.28; }
     wake();
   });
   document.addEventListener('pointerout', e => {
@@ -573,6 +657,64 @@ function init() {
     guide = -1;
   });
 
+  // ─── Chat with the guppies (Amy, 2026-12-18) ─────────────────────────────────
+  // Clicking (or tapping) a fish anywhere on the page asks js/fish-chat.js to open a chat with it.
+  // The pointer becomes the pixel hand over a fish. Fish are hit-tested as an ellipse around the body.
+  function fishAt(ev) {   // only while the chat is switched on (js/fish-chat.js adds html.fish-chat-on)
+    if (!enabled || !root.classList.contains('fish-chat-on') || !ev || ev.clientX === undefined) return -1;
+    const oy = origin().top;
+    let best = -1, bd = 1;
+    swimmers.forEach((s, i) => {
+      const k = s.scale.x, x = s.position.x * PX, y = -s.position.y * PX + oy;
+      const d = ((ev.clientX - x) / (78 * k)) ** 2 + ((ev.clientY - y) / (40 * k)) ** 2;
+      if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  }
+  const chatSkip = 'a, button, input, textarea, select, label, .fish-chat, .biz-card';
+  document.addEventListener('click', ev => {
+    if (ev.target.closest && ev.target.closest(chatSkip)) return;
+    const i = fishAt(ev);
+    if (i < 0) return;
+    ev.preventDefault();
+    dispatchEvent(new CustomEvent('guppy:click', { detail: { fish: i, name: swimmers[i].userData.name } }));
+  });
+  addEventListener('pointermove', ev => {
+    if (ev.pointerType && ev.pointerType !== 'mouse') return;
+    const on = !(ev.target.closest && ev.target.closest(chatSkip)) && fishAt(ev) >= 0;
+    if (on !== root.classList.contains('over-fish')) root.classList.toggle('over-fish', on);
+  }, { passive: true });
+  // The chat window asks a fish to come and swim over it (js/fish-chat.js); ending the chat sends it home.
+  let chatFish = -1, chatRect = null;
+  const kelp = document.querySelector('.footer-kelp');
+  let bottomed = false, bottomSide = 0, bottomTurnAt = 0, chase = null, nextChaseAt = 0;
+  const HOVER_GAPS = [14, 22, 31, 40, 55];             // seconds between one fish's hovers (picked at random each time)
+  const HOVER_LENGTHS = [2.5, 3.5, 5, 7];              // seconds a hover lasts
+  const pick = a => a[Math.random() * a.length | 0];
+  function chatWith(i, rectFn) {
+    if (chatFish >= 0 && chatFish !== i) chatEnd();
+    chatFish = i; chatRect = rectFn;
+    const d = swimmers[i].userData; d.cf = null; d.retargetAt = 0; d.air = false;
+    const o = swimmers[1 - i].userData; o.target = null; o.retargetAt = 0;   // the other fish heads to the far side now
+    root.classList.add('fish-on-chat'); wake();
+  }
+  function chatEnd() {
+    if (chatFish < 0) return;
+    const d = swimmers[chatFish].userData; d.target = null; d.ef = null; d.cf = null;
+    const o = swimmers[1 - chatFish].userData; o.target = null;               // and the other one roams freely again
+    chatFish = -1; chatRect = null;
+    root.classList.remove('fish-on-chat'); wake();
+  }
+  window.__guppies = {
+    chatWith, chatEnd,
+    chaseSoon: () => { nextChaseAt = 1; },                               // for testing the bottom-of-the-tank chase
+    hoverSoon: i => { swimmers[i].userData.nextHoverAt = 0; },           // for testing a bottom-of-the-tank hover
+    hovering: () => swimmers.map(s => !!s.userData.hovering),
+    say: (i, text, ms) => say(i, text, ms),
+    names: swimmers.map(s => s.userData.name),
+    onScreen: i => onScreen(swimmers[i]),
+  };
+
   let visible = true, last = performance.now(), raf = 0;
   function frame(now) {
     raf = 0;
@@ -580,6 +722,11 @@ function init() {
     const t = now / 1000;
     updateCamera();
     following = escortOK && hero.getBoundingClientRect().bottom < H * .35;
+    // Bottomed out: once the kelp at the foot of the page is well in view, both fish go down and
+    // swim together along it, side to side.
+    const kr = kelp && kelp.getBoundingClientRect();
+    bottomed = !!kr && kr.height > 0 && kr.top < H - Math.min(kr.height, H) * .45;
+    if (!bottomed) chase = null;
     stepPellets(t, dt);
     stepBubbles(dt);
     for (const s of swimmers) step(s, t, dt);
@@ -592,7 +739,7 @@ function init() {
     } else if (airDirty) { airRenderer.clear(); airDirty = false; }
     placeSays();
     updateAir(now);
-    if ((visible || escortOK || guide >= 0) && !document.hidden && !reduced.matches && enabled) raf = requestAnimationFrame(frame);
+    if ((visible || escortOK || guide >= 0 || chatFish >= 0 || bottomed) && !document.hidden && !reduced.matches && enabled) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
