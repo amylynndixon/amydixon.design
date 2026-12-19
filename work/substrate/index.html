@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fish-chat="https://fish-chat.amydixon-design.workers.dev/chat">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -367,5 +367,9 @@ document.querySelectorAll('.cs-carousel').forEach(c => {
   ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => r.classList.remove('hand-down')));
 })();
 </script>
+<!-- Chat with the guppies: the chat carries over from page to page, and the fish you're talking to swims in. -->
+<script type="importmap">{ "imports": { "three": "../../vendor/three.module.js" } }</script>
+<script type="module" src="../../guppies/visit-guppies.js"></script>
+<script src="../../js/fish-chat.js?v=b4c8f058" defer></script>
 </body>
 </html>

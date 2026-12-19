@@ -3,7 +3,10 @@
    experience; the answers come from Claude Haiku 5.5 through the fish-chat Worker
    (fish-chat-worker/), which only knows the site's own text and has a monthly spending cap.
    The Worker address is <html data-fish-chat="https://…/chat">. Add ?fishmock to the page URL to
-   try the chat with canned replies (no AI, no cost). This site doesn't store what's typed here. */
+   try the chat with canned replies (no AI, no cost).
+   The chat carries across the whole site (Amy, 2026-12-18): it's kept in this browser only
+   (localStorage, cleared after two quiet hours), so it's still there on every page and in new tabs,
+   and the fish swims over to it wherever you are. Nothing is stored on a server. */
 (() => {
   const root = document.documentElement;
   const params = new URLSearchParams(location.search);
@@ -29,7 +32,54 @@
   const CATCH = { Ecco: "What do I know, I'm just a fish!", Bobshoe: "I don't know, I just work here." };
   let dunno = 0;
   let greeting = null;   // the latest hello, kept only once a message is sent after it
-  let speaker = 'Ecco', fishIndex = 0, history = [], busy = false, opener = null, done = false;
+  let speaker = 'Ecco', fishIndex = 0, history = [], busy = false, opener = null, done = false, doneText = '';
+
+  // ── Keeping the chat across pages ──
+  // Every line shown is also kept as a record, so the next page (or tab) can show the same chat.
+  const KEY = 'ad-fish-chat', KEEP_MS = 2 * 60 * 60 * 1000;
+  let entries = [];                                                   // {who, text, cls, links} or {sys}
+  let isOpen = false;
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), open: isOpen, speaker, fishIndex, history,
+        entries, done, doneText, greet: greeting ? entries.indexOf(greeting._entry) : -1 }));
+    } catch { /* private mode or full: the chat just won't carry over */ }
+  }
+  function load() {
+    try {
+      const st = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!st || Date.now() - st.at > KEEP_MS || !Array.isArray(st.entries)) { localStorage.removeItem(KEY); return null; }
+      return st;
+    } catch { return null; }
+  }
+  function addLine(who, text, cls = '', links = {}) {
+    const p = line(who, text, cls, links);
+    p._entry = { who, text, cls, links };
+    entries.push(p._entry);
+    return p;
+  }
+  function addSys(text) {
+    const n = document.createElement('p');
+    n.className = 'fc-sys'; n.textContent = text;
+    log.append(n); log.scrollTop = log.scrollHeight;
+    entries.push({ sys: text });
+  }
+  function apply(st) {                                                // show a kept chat
+    speaker = FISH_NAMES.includes(st.speaker) ? st.speaker : 'Ecco';
+    fishIndex = FISH_NAMES.indexOf(speaker);
+    history = Array.isArray(st.history) ? st.history : [];
+    done = !!st.done; doneText = st.doneText || '';
+    entries = [];
+    log.textContent = '';
+    greeting = null;
+    st.entries.forEach((e, i) => {
+      if (e.sys) { addSys(e.sys); return; }
+      const p = addLine(e.who, e.text, e.cls, e.links || {});
+      if (i === st.greet) greeting = p;
+    });
+    input.disabled = sendBtn.disabled = done;
+    input.placeholder = done ? doneText : "Ask about Amy's design work…";
+  }
 
   function build() {
     panel = document.createElement('section');
@@ -45,7 +95,7 @@
       '<form class="fc-form"><label class="fc-sr" for="fc-input">Your question</label>' +
       '<input id="fc-input" class="fc-input" maxlength="400" autocomplete="off" placeholder="Ask about Amy\'s design work…">' +
       '<button type="submit" class="fc-send">Send</button></form>' +
-      '<p class="fc-note">Answers are AI-generated from this site and can be wrong. This site doesn\'t store your messages.</p>';
+      '<p class="fc-note">Answers are AI-generated from this site and can be wrong. Your chat is kept only in this browser, for a couple of hours.</p>';
     document.body.append(panel);
     log = panel.querySelector('.fc-log');
     form = panel.querySelector('.fc-form');
@@ -133,13 +183,15 @@
     const other = FISH_NAMES[1 - i];                                  // "Talk to Bobshoe" / "Talk to Ecco"
     panel.querySelector('.fc-switch').innerHTML = `<span class="fc-icon is-${other.toLowerCase()}" aria-hidden="true"></span>Talk to ${other}`;
     if (panel.hidden) { opener = document.activeElement; panel.hidden = false; root.classList.add('fish-chatting'); fab.setAttribute('aria-expanded', 'true'); }
+    isOpen = true;
     // The fish you're talking to swims over to the chat window (guppies/hero-guppies.js).
     if (window.__guppies && window.__guppies.chatWith) window.__guppies.chatWith(i, () => panel.getBoundingClientRect());
     if (!log.children.length || switched) {
       // Switching before anything was sent replaces the unanswered hello instead of stacking them.
-      if (greeting) greeting.remove();
-      greeting = line(name, GREET[name]);
+      if (greeting) { greeting.remove(); entries.splice(entries.indexOf(greeting._entry), 1); }
+      greeting = addLine(name, GREET[name]);
     }
+    save();
     say(GREET[name].split(/(?<=[.!?])\s/)[0]);
     if (!input.disabled) input.focus({ preventScroll: true });
   }
@@ -147,6 +199,7 @@
   function close() {
     if (!panel || panel.hidden) return;
     panel.hidden = true; root.classList.remove('fish-chatting'); fab.setAttribute('aria-expanded', 'false');
+    isOpen = false; save();
     dunno = 0;                                                         // closing and reopening: the fish answer again
     if (window.__guppies && window.__guppies.chatEnd) window.__guppies.chatEnd();   // and swims home
     if (opener && opener.focus) opener.focus({ preventScroll: true });
@@ -163,7 +216,8 @@
     if (!q || busy || done) return;
     input.value = '';
     greeting = null;                                                   // a message was sent: the hello stays
-    line('you', q);
+    addLine('you', q);
+    save();
     history.push({ role: 'user', content: q });
     busy = true; sendBtn.disabled = true;
     const wait = line(speaker, '…', 'fc-wait');
@@ -195,20 +249,19 @@
     busy = false; sendBtn.disabled = false;
     if (text === UNKNOWN) {
       // Third don't-know in a row, and every one after: a note from the tank, not from the fish.
-      const n = document.createElement('p');
-      n.className = 'fc-sys';
-      n.textContent = `${speaker} stopped responding. Guess they really are just a fish!`;
-      log.append(n); log.scrollTop = log.scrollHeight;
+      addSys(`${speaker} stopped responding. Guess they really are just a fish!`);
+      save();
       say('…', 2500);
       input.focus({ preventScroll: true });
       return;
     }
-    line(speaker, text, '', links);
+    addLine(speaker, text, '', links);
     say(text);
     if (stop || history.length >= MAX_TURNS * 2) {
       done = true; input.disabled = true; sendBtn.disabled = true;
-      input.placeholder = stop ? 'The guppies are resting' : 'That\'s all for this visit, blub!';
+      input.placeholder = doneText = stop ? 'The guppies are resting' : 'That\'s all for this visit, blub!';
     } else input.focus({ preventScroll: true });
+    save();
   }
 
   // Canned replies for trying the chat without the AI (?fishmock).
@@ -244,8 +297,8 @@
     '<rect x="2" y="1" width="10" height="1"/><rect x="1" y="2" width="1" height="6"/><rect x="12" y="2" width="1" height="6"/>' +
     '<rect x="2" y="8" width="10" height="1"/><rect x="3" y="9" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/>' +
     '<rect x="3" y="4" width="2" height="2"/><rect x="6" y="4" width="2" height="2"/><rect x="9" y="4" width="2" height="2"/></svg>';
-  const sound = document.querySelector('header.top .sound-toggle');
-  (sound ? sound.parentNode : document.querySelector('header.top .wrap') || document.body).insertBefore(recall, sound ? sound.nextSibling : null);
+  const sound = document.querySelector('header.top .sound-toggle');   // homepage: beside the sound button; case studies: end of the nav
+  (sound ? sound.parentNode : document.querySelector('header.top nav') || document.body).insertBefore(recall, sound ? sound.nextSibling : null);
 
   // Launch default (Amy): every page load starts with just the top-bar chat bubble; pressing it brings out
   // the "Ask the guppies" button, and its ✕ tucks it away again.
@@ -255,4 +308,27 @@
   recall.addEventListener('click', () => { setFab(true); fab.focus(); });
 
   addEventListener('guppy:click', e => open(e.detail.fish, e.detail.name));
+
+  // Arriving on a page with a chat going: show it, and if it was open, open it here too; the fish
+  // swims over (on the case studies it arrives from the side or dives in off the top nav).
+  // Refreshing or changing page starts the don't-know ladder over (dunno is 0 on every load).
+  const kept = load();
+  if (kept) {
+    build(); apply(kept);
+    if (kept.open) open(fishIndex, speaker);
+  }
+  // The fish script may finish loading after this one: send the fish over once it's ready.
+  addEventListener('guppies:ready', () => {
+    if (panel && !panel.hidden && window.__guppies.chatWith) window.__guppies.chatWith(fishIndex, () => panel.getBoundingClientRect());
+  });
+  // Chatting in another tab: keep this tab's copy of the conversation in step.
+  addEventListener('storage', e => {
+    if (e.key !== KEY || busy) return;
+    const st = load();
+    if (!st) return;
+    if (!panel) build();
+    const was = speaker;
+    apply(st);
+    if (!panel.hidden && speaker !== was) open(fishIndex, speaker);
+  });
 })();

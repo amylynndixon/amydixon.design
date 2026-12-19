@@ -714,6 +714,7 @@ function init() {
     names: swimmers.map(s => s.userData.name),
     onScreen: i => onScreen(swimmers[i]),
   };
+  dispatchEvent(new Event('guppies:ready'));
 
   let visible = true, last = performance.now(), raf = 0;
   function frame(now) {
