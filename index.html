@@ -476,35 +476,7 @@
   resize(); go();
 })();
 </script>
-<script>
-/* Optional music: a looping track that only plays once the visitor unmutes it in the nav.
-   Fades in and out; pauses while the tab is hidden; starts muted on every visit. */
-(() => {
-  const btn = document.querySelector('.sound-toggle'); if (!btn) return;
-  const src = btn.dataset.src; if (!src) return;           // no track chosen yet: stay hidden
-  btn.hidden = false;
-  let audio = null, on = false, fadeRaf = 0;
-  const fade = (to, done) => {
-    cancelAnimationFrame(fadeRaf);
-    const from = audio.volume, t0 = performance.now(), dur = to > from ? 1800 : 700;
-    const step = now => { const k = Math.min(1, (now - t0) / dur); audio.volume = from + (to - from) * k;
-      if (k < 1) fadeRaf = requestAnimationFrame(step); else if (done) done(); };
-    fadeRaf = requestAnimationFrame(step);
-  };
-  btn.addEventListener('click', () => {
-    on = !on;
-    btn.setAttribute('aria-pressed', on); btn.setAttribute('aria-label', on ? 'Mute music' : 'Play music');
-    if (on) {
-      if (!audio) { audio = new Audio(src); audio.loop = true; audio.preload = 'auto'; }
-      audio.volume = 0; audio.play().then(() => fade(.45)).catch(() => { on = false; btn.setAttribute('aria-pressed', false); });
-    } else if (audio) fade(0, () => audio.pause());
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (!audio || !on) return;
-    if (document.hidden) audio.pause(); else { audio.play().catch(() => {}); }
-  });
-})();
-</script>
+<script src="js/sound.js?v=2535e8bc" defer></script>
 <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
 <script type="module" src="guppies/hero-guppies.js"></script>
 <script src="js/fish-chat.js?v=b4c8f058" defer></script>
