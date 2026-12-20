@@ -86,6 +86,7 @@
     panel.className = 'fish-chat';
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', 'Chat with the guppies');
+    panel.setAttribute('data-cs-mask', ''); panel.setAttribute('data-hj-suppress', '');   // hidden from session recordings (js/analytics.js)
     panel.hidden = true;
     panel.innerHTML =
       '<header class="fc-head"><span class="fc-title"></span>' +
