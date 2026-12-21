@@ -229,7 +229,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ fish: speaker, messages: history }),
       })).json();
-      text = data.reply || 'Blub… something went wrong in the tank. Try again in a bit?';
+      text = data.reply || 'Something went wrong in the tank. Try again in a bit?';
       links = data.links || {};
       stop = !!(data.nap || data.limit || data.full);
       if (data.error || stop) history.pop();                               // don't keep a question that got no real answer
@@ -244,7 +244,7 @@
       }
     } catch {
       history.pop();
-      text = 'Blub… the tank is a bit murky right now. Try again in a bit?';
+      text = 'The tank is a bit murky right now. Try again in a bit?';
     }
     wait.remove();
     busy = false; sendBtn.disabled = false;
@@ -260,7 +260,7 @@
     say(text);
     if (stop || history.length >= MAX_TURNS * 2) {
       done = true; input.disabled = true; sendBtn.disabled = true;
-      input.placeholder = doneText = stop ? 'The guppies are resting' : 'That\'s all for this visit, blub!';
+      input.placeholder = doneText = stop ? 'The guppies are resting' : 'That\'s all for this visit!';
     } else input.focus({ preventScroll: true });
     save();
   }
@@ -268,7 +268,7 @@
   // Canned replies for trying the chat without the AI (?fishmock).
   function mock(q) {
     const r = /hire|work with|contact|email/i.test(q)
-      ? "Blub! The best way is to email Amy at dixonillustration@gmail.com."
+      ? "The best way is to email Amy at dixonillustration@gmail.com."
       : /map|digital realty/i.test(q)
         ? 'Amy led the Digital Realty global and metro map redesign; form conversion went up 333%. More at https://amydixon.design/work/digital-realty/'
         : UNKNOWN;
