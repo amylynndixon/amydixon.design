@@ -251,6 +251,9 @@
 
   /* Case study previews: smaller, wholly clickable cards (share .card-btn states) */
   .previews { display: grid; gap: 24px; }
+  .built p, .built ul { max-width: 64ch; }   /* "How I built this site" (homepage) */
+  .built ul { margin: 12px 0 0; padding-left: 1.2em; }
+  .built li { margin: 8px 0 0; }
   .case-preview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 36px; align-items: center;
     padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink);
     transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s, box-shadow .25s, background-color .25s; scroll-margin-top: calc(96px + var(--air)); }
