@@ -1,0 +1,11 @@
+# Amy Dixon — amydixon.design
+
+> Product and experience designer; Senior Manager, User Experience at Digital Realty. Research, design systems, 3D/AI prototyping, enterprise and science products.
+
+- [Résumé (Markdown)](https://amydixon.design/resume.md): full work history, skills, metrics, and links
+- [Digital Realty case study](https://amydixon.design/work/digital-realty/)
+- [Substrate case study](https://amydixon.design/work/substrate/)
+- [Mol case study](https://amydixon.design/work/mol/)
+- [NanoString nCounter SPRINT case study](https://amydixon.design/work/ncounter-sprint/)
+- [Krikey case study](https://amydixon.design/work/krikey/)
+- [The Road to Recovery case study](https://amydixon.design/work/the-road-to-recovery/)
