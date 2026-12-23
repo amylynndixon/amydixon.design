@@ -43,7 +43,7 @@ Experience design · Product design · Interaction design · Figma · AI agents 
 ### Substrate — Co-founder & Chief Design Officer (remote)
 *January – May 2018; August 2019 – May 2021* · [Case study](https://amydixon.design/work/substrate/) · [Mol case study](https://amydixon.design/work/mol/)
 
-- Designed interactive educational experiences that helped organic chemistry students understand and manipulate complex molecular concepts.
+- Designed a mobile learning app with interactive educational experiences that helped organic chemistry students understand and manipulate complex molecular concepts.
 - Conducted in-person, iterative research with students and faculty at Texas A&M, translating learning needs into product strategy, experience concepts, and design decisions.
 - Designed a scalable chemical structure visualization system in Unity that let the dev team build most molecular configurations systematically, along with a style guide and 2D/3D design systems across Figma, Cinema 4D, and Unity.
 - Shipped an early prototype that helped secure approximately $2M in grant funding, including an NIH SBIR Phase II award; redesigned the UX production pipeline to deliver new exercises twice as fast.
