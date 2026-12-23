@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Gloock&family=Silkscreen&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=6293a748">
+<link rel="stylesheet" href="css/site.css?v=eeab98a4">
 <script src="js/ghost.js?v=663ccdb6"></script>
 <script src="js/analytics.js?v=efe8c41a" async></script>
 </head>
@@ -199,9 +199,16 @@
   <!-- HOW I BUILT THIS SITE: AI evidence a recruiter (or a scraper) can read (Amy, 2026-12-22) -->
   <section id="built" class="built" aria-labelledby="built-h">
     <h2 id="built-h">How I built this site</h2>
-    <p>I designed and built this site with the help of Claude Code. My previous site was built on WordPress and a PHP instance, which is increasingly vulnerable these days. I had built the guppies as a fun exercise to see how organic building with Claude Code could get.</p>
-    <p>You can click on a guppy to ask questions about my work. Your chat stays in your browser for a couple of hours, after that it's cleared from memory.</p>
-    <p>I hope you enjoy the site. If you have any feedback, please email me at dixonillustration @ gmail dot com</p>
+    <div class="built-grid">
+      <div class="built-copy">
+      <p>I designed and built this site with the help of Claude Code. My previous site was built on WordPress and a PHP instance, which is increasingly vulnerable these days. I had built the guppies as a fun exercise to see how organic building with Claude Code could get.</p>
+      <p>You can click on a guppy to ask questions about my work. Your chat stays in your browser for a couple of hours, after that it's cleared from memory.</p>
+      <p>I hope you enjoy the site. If you have any feedback, please email me at dixonillustration @ gmail dot com</p>
+      </div>
+      <figure class="built-shot">
+        <img src="assets/guppies-portrait-clear.png" alt="Ecco, a silver guppy with a turquoise tail, and Bobshoe, a charcoal guppy with a red-orange tail, swimming nose to nose among pixel bubbles" width="1200" height="1000" loading="lazy">
+      </figure>
+    </div>
   </section>
 
   <!-- ARTWORK -->
@@ -260,8 +267,19 @@
 
 <footer>
   <div class="wrap">© 2026 Amy Dixon<span class="foot-credit">The tank is a nod to <i>Ecco: The Tides of Time</i>. Soundtrack inspiration: <a href="https://archive.org/details/eccothetidesoftime/13.+Big+Water.flac" target="_blank" rel="noopener">“Big Water” ↗</a> · Music: “Swept Beneath the Tide” by <a href="https://vandalorum.bandcamp.com" target="_blank" rel="noopener">Vandalorum ↗</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span></div>
-  <!-- Amy's kelp: the floor of the tank -->
-  <img class="footer-kelp" src="assets/Website_Footer_kelp.webp" alt="" width="2600" height="780" loading="lazy">
+  <!-- Amy's kelp: the floor of the tank. Split into its eight stalks (2026-12-22, Amy) so the guppies can
+       swim behind some: .kelp-front stalks sit above the fish canvas, the rest below it.
+       Pieces cut from assets/Website_Footer_kelp.webp (kept as the source), placed at their original spots. -->
+  <div class="footer-kelp" aria-hidden="true">
+    <img class="kelp" src="assets/kelp/kelp-1.webp" alt="" width="258" height="632" loading="lazy" style="left:4.154%;top:18.974%;width:9.923%">
+    <img class="kelp kelp-front" src="assets/kelp/kelp-2.webp" alt="" width="283" height="774" loading="lazy" style="left:15.885%;top:0.769%;width:10.885%">
+    <img class="kelp" src="assets/kelp/kelp-3.webp" alt="" width="285" height="779" loading="lazy" style="left:27.462%;top:0.128%;width:10.962%">
+    <img class="kelp" src="assets/kelp/kelp-4.webp" alt="" width="287" height="774" loading="lazy" style="left:39.231%;top:0.769%;width:11.038%">
+    <img class="kelp kelp-front" src="assets/kelp/kelp-5.webp" alt="" width="258" height="632" loading="lazy" style="left:51.077%;top:18.974%;width:9.923%">
+    <img class="kelp" src="assets/kelp/kelp-6.webp" alt="" width="285" height="779" loading="lazy" style="left:61.385%;top:0.128%;width:10.962%">
+    <img class="kelp kelp-front" src="assets/kelp/kelp-7.webp" alt="" width="287" height="774" loading="lazy" style="left:73.154%;top:0.769%;width:11.038%">
+    <img class="kelp" src="assets/kelp/kelp-8.webp" alt="" width="350" height="632" loading="lazy" style="left:85.0%;top:18.974%;width:13.462%">
+  </div>
 </footer>
 <script>
 (() => { const h = document.querySelector("header.top"), f = () => h.classList.toggle("scrolled", scrollY > 8); f(); addEventListener("scroll", f, { passive: true }); })();
